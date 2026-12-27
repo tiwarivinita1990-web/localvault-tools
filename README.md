@@ -1,19 +1,21 @@
 # LocalVault Tools
 
-**100% Client-Side Privacy-First Document, Image & Business Utility Hub** with automated Programmatic SEO static generation.
+**100% Client-Side Privacy-First Document, Image & Business Utility Hub** with automated **1-Tool-Per-Day** Programmatic SEO publishing.
 
-## Why This Project Works for Low-Intervention Automation
-- **Zero Server Cost:** Image KB compression, signature contrast cleanup, PDF merging/splitting, Image-to-PDF building, and GST/HRA PDF generation all run locally in the user's browser via HTML5 Canvas, `pdf-lib`, and `qrcode-generator`.
-- **Programmatic SEO Pipeline:** Every tool preset in `data/presets.json` automatically generates its own optimized landing page (`/tools/<slug>/index.html`), FAQ schema (`JSON-LD`), and entry in `sitemap.xml`.
-- **Automated Deployment:** `.github/workflows/build-and-deploy.yml` rebuilds and deploys `dist/` automatically on push.
+## Daily Automated Workflow (GitHub Actions)
+- **Live Tools:** `data/presets.json` (16 initial verified tools)
+- **30-Day Backlog Queue:** `data/backlog.json` (30 distinct validated tools ready to drip-publish)
+- **Daily Cron (`.github/workflows/daily-publish.yml`):** Runs automatically at `04:00 UTC` (`09:30 AM IST`) every day:
+  1. Executes `node scripts/publish-daily-tool.mjs`
+  2. Promotes 1 tool from `data/backlog.json` into `data/presets.json`
+  3. Rebuilds all HTML pages, JSON-LD FAQ schemas, and `sitemap.xml`
+  4. Commits updated JSON files and deploys `dist/` to GitHub Pages
 
-## Quick Commands
+## Commands
 ```bash
 npm install
-npm run build   # Generates dist/ (18 pages + sitemap.xml + offline assets)
-npm run dev     # Serves dist/ on http://localhost:4173
+npm run build         # Generates dist/ (HTML pages + sitemap.xml + offline assets)
+npm run publish:dry   # Preview the next tool queued for daily publishing
+npm run publish:daily # Promote next tool from backlog.json and rebuild dist/
+npm run dev           # Serves dist/ locally on http://localhost:4173
 ```
-
-## Adding New SEO Tool Pages (Minimum Intervention)
-1. Add a new object to the `presets` array inside `data/presets.json`.
-2. Run `npm run build` (or push to `main` so GitHub Actions builds automatically).
