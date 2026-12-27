@@ -553,7 +553,10 @@ function renderLayout({
       <div><strong>${esc(site.brand)}</strong> — Private document, exam-size &amp; freelance utilities processed locally in your browser.</div>
       <div class="footer-links">
         <a href="${basePath}index.html">Workspace</a>
-        <a href="${basePath}roadmap/index.html">Automation &amp; Income Plan</a>
+        <a href="${basePath}roadmap/index.html">Automation Plan</a>
+        <a href="${basePath}about/index.html">About</a>
+        <a href="${basePath}privacy/index.html">Privacy Policy</a>
+        <a href="${basePath}contact/index.html">Contact</a>
         <a href="${basePath}sitemap.xml">Sitemap</a>
       </div>
     </div>
@@ -823,11 +826,40 @@ function buildRoadmapPage() {
   });
 }
 
+function buildInfoPage({ slug, title, description, bodyHtml }) {
+  return renderLayout({
+    basePath: '../',
+    seoTitle: `${title} — ${site.brand}`,
+    metaDescription: description,
+    canonicalUrl: `${BASE_URL}/${slug}/`,
+    activeNav: '',
+    schemaJsonLd: '',
+    pageConfig: {},
+    bodyContent: `
+      <section class="page-hero">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span>/</span>
+          <span>${esc(title)}</span>
+        </nav>
+        <h1 class="hero-title">${esc(title)}</h1>
+        <p class="hero-subtitle">${esc(description)}</p>
+      </section>
+      <div class="info-card" style="margin-top:8px;">
+        ${bodyHtml}
+      </div>
+    `
+  });
+}
+
 function buildSitemap() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [
     { loc: `${BASE_URL}/`, priority: '1.0' },
     { loc: `${BASE_URL}/roadmap/`, priority: '0.6' },
+    { loc: `${BASE_URL}/about/`, priority: '0.5' },
+    { loc: `${BASE_URL}/privacy/`, priority: '0.5' },
+    { loc: `${BASE_URL}/contact/`, priority: '0.5' },
     ...presets.map((p) => ({ loc: `${BASE_URL}/tools/${p.slug}/`, priority: '0.9' }))
   ];
 
@@ -871,6 +903,54 @@ function buildSite() {
   ensureDir(path.join(DIST, 'roadmap'));
   fs.writeFileSync(path.join(DIST, 'roadmap/index.html'), buildRoadmapPage());
 
+  // Render AdSense Trust Pages (About, Privacy Policy, Contact)
+  const infoPages = [
+    {
+      slug: 'about',
+      title: 'About LocalVault Tools',
+      description: 'Privacy-first browser utilities built so sensitive documents and images never leave your device.',
+      bodyHtml: `
+        <h2>Why LocalVault Tools Exists</h2>
+        <p>Most online image resizers and PDF tools require uploading Aadhaar cards, bank statements, signatures, and tax invoices to unknown remote servers—or lock basic exports behind daily credit caps.</p>
+        <p>${esc(site.brand)} performs every calculation, canvas compression, PDF merge/split, and invoice/receipt rendering strictly inside local JavaScript memory on your own device.</p>
+        <h2>Core Principles</h2>
+        <ul>
+          <li><strong>Zero File Uploads:</strong> Files stay inside your browser session and are discarded the moment you close the tab.</li>
+          <li><strong>Exact Specifications:</strong> Built around verified exam, visa, banking, and business document limits.</li>
+          <li><strong>Always Accessible:</strong> Free, fast static tools with zero login friction.</li>
+        </ul>
+      `
+    },
+    {
+      slug: 'privacy',
+      title: 'Privacy Policy',
+      description: 'How LocalVault Tools handles your files, analytics, and advertising cookies.',
+      bodyHtml: `
+        <h2>1. Local File Processing (Zero Upload)</h2>
+        <p>All image resizing, signature enhancement, PDF merging/splitting, QR generation, and invoice/receipt creation happen locally inside your web browser. We never upload, store, inspect, or transmit your documents or photos to any server.</p>
+        <h2>2. Analytics &amp; Advertising</h2>
+        <p>To keep these tools free, ${esc(site.brand)} may use standard privacy-respecting web analytics and third-party advertising networks (such as Google AdSense) after traffic approval. Third-party vendors may use cookies to serve relevant ads based on prior visits. You may opt out of personalized advertising via Google Ad Settings.</p>
+        <h2>3. External Links</h2>
+        <p>Pages may contain links to official government portals or recommended software partners. We are not responsible for external privacy policies.</p>
+      `
+    },
+    {
+      slug: 'contact',
+      title: 'Contact & Feedback',
+      description: 'Request a new exam/visa preset, report a bug, or reach out for partnerships.',
+      bodyHtml: `
+        <h2>Suggest a New Tool or Preset</h2>
+        <p>Need a specific exam photo size, file format converter, or document generator added to our automated daily pipeline? Open an issue or discussion in our public GitHub repository so it can be queued and shipped automatically.</p>
+        <p><strong>Disclaimer:</strong> Always verify final exam, passport, GST, or Income Tax submission requirements against official government notifications before uploading forms.</p>
+      `
+    }
+  ];
+
+  for (const page of infoPages) {
+    ensureDir(path.join(DIST, page.slug));
+    fs.writeFileSync(path.join(DIST, page.slug, 'index.html'), buildInfoPage(page));
+  }
+
   // Render All Programmatic Tool Pages
   for (const preset of presets) {
     const dir = path.join(DIST, 'tools', preset.slug);
@@ -885,7 +965,8 @@ function buildSite() {
     `User-agent: *\nAllow: /\n\nSitemap: ${BASE_URL}/sitemap.xml\n`
   );
 
-  console.log(`Built ${presets.length + 2} HTML pages + sitemap.xml into ${DIST}`);
+  console.log(`Built ${presets.length + 5} HTML pages + sitemap.xml into ${DIST}`);
 }
 
 buildSite();
+
