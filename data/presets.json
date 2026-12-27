@@ -1,0 +1,508 @@
+{
+  "site": {
+    "brand": "LocalVault Tools",
+    "tagline": "Private browser utilities. Zero server uploads.",
+    "baseUrl": "https://localvault.tools",
+    "defaultDescription": "Free privacy-first image compressor, exact-KB exam resizer, offline PDF merger/splitter, and instant GST invoice & HRA receipt generator running 100% inside your browser."
+  },
+  "presets": [
+    {
+      "slug": "compress-image-to-20kb",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Most Searched",
+      "title": "Compress Image to 20 KB Online",
+      "seoTitle": "Compress Image to 20 KB Online Free (100% Private, No Upload)",
+      "metaDescription": "Shrink JPG, PNG, or WebP photos cleanly under 20 KB directly in your browser. Zero server uploads, unlimited free use, instant download.",
+      "subtitle": "Automatically finds the highest visual clarity that stays strictly below 20 KB — entirely on your device.",
+      "defaults": {
+        "presetId": "exact-20kb",
+        "maxKb": 20,
+        "minKb": 8,
+        "width": 0,
+        "height": 0,
+        "format": "image/jpeg",
+        "enhanceSig": false,
+        "addStamp": false
+      },
+      "specs": [
+        { "label": "Target File Size", "value": "Under 20 KB (8–20 KB optimal)" },
+        { "label": "Output Format", "value": "JPEG / JPG or WebP" },
+        { "label": "Privacy", "value": "100% Browser-Side (HTML5 Canvas)" }
+      ],
+      "faqs": [
+        {
+          "q": "How does compressing to an exact 20 KB size work without blurry artifacts?",
+          "a": "LocalVault runs a multi-step binary search across JPEG quality levels first, only scaling down oversized dimensions when strictly required to cross below 20 KB."
+        },
+        {
+          "q": "Are my personal photos or documents uploaded to any server?",
+          "a": "No. Every pixel is resized and compressed inside your own browser memory. Nothing ever leaves your device."
+        }
+      ]
+    },
+    {
+      "slug": "compress-image-to-50kb",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "High Demand",
+      "title": "Compress Image to 50 KB Online",
+      "seoTitle": "Compress Image to 50 KB Online Free — Exact KB Photo Compressor",
+      "metaDescription": "Reduce passport photos, forms, and website images under 50 KB locally in your browser with zero quality waste and no daily limits.",
+      "subtitle": "Ideal for online portal uploads, scholarship forms, and crisp web thumbnails under 50 KB.",
+      "defaults": {
+        "presetId": "exact-50kb",
+        "maxKb": 50,
+        "minKb": 20,
+        "width": 0,
+        "height": 0,
+        "format": "image/jpeg",
+        "enhanceSig": false,
+        "addStamp": false
+      },
+      "specs": [
+        { "label": "Target File Size", "value": "20 KB – 50 KB" },
+        { "label": "Output Format", "value": "JPEG / JPG" },
+        { "label": "Daily Limit", "value": "Unlimited (Offline capable)" }
+      ],
+      "faqs": [
+        {
+          "q": "Can I use this for passport photos or web uploads?",
+          "a": "Yes. Set custom pixel dimensions or keep the original aspect ratio while guaranteeing the output remains under 50 KB."
+        },
+        {
+          "q": "Why is there no signup or daily credit limit?",
+          "a": "Because your own browser performs the compression instead of costly remote servers, we do not need restrictive credit walls."
+        }
+      ]
+    },
+    {
+      "slug": "ssc-cgl-signature-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "2026 Spec",
+      "title": "SSC CGL & CHSL Signature Resizer",
+      "seoTitle": "SSC CGL 2026 Signature Resizer (10–20 KB, 4x2 cm JPG) — Private",
+      "metaDescription": "Format your scanned SSC CGL/CHSL signature to 10–20 KB JPG with clean white-paper contrast boost in seconds. Files stay on your device.",
+      "subtitle": "Pre-configured for SSC 2026 signature guidelines (10–20 KB JPEG, crisp ink on white paper) with optional paper contrast cleanup.",
+      "defaults": {
+        "presetId": "ssc-sig",
+        "maxKb": 20,
+        "minKb": 10,
+        "width": 320,
+        "height": 160,
+        "format": "image/jpeg",
+        "enhanceSig": true,
+        "addStamp": false
+      },
+      "specs": [
+        { "label": "File Size Limit", "value": "10 KB – 20 KB" },
+        { "label": "Aspect / Size", "value": "~4.0 cm × 2.0 cm (2:1, 320×160 px)" },
+        { "label": "Format & Paper", "value": "JPG only, black/blue ink on white paper" }
+      ],
+      "faqs": [
+        {
+          "q": "Does SSC CGL 2026 require photo upload or live capture?",
+          "a": "Recent SSC notifications use live webcam/mobile photo capture in the portal while requiring a scanned JPEG signature between 10 KB and 20 KB. Always check your active notice."
+        },
+        {
+          "q": "How does Signature Cleanup help?",
+          "a": "Mobile camera photos of white paper often turn grey. Enabling Signature Contrast Boost brightens the background paper and sharpens ink strokes before compressing."
+        }
+      ]
+    },
+    {
+      "slug": "upsc-photo-signature-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "2026 Spec",
+      "title": "UPSC Photo & Signature Resizer",
+      "seoTitle": "UPSC 2026 Photo & Signature Resizer (20–100 KB, 350–500px JPG)",
+      "metaDescription": "Resize UPSC CSE/NDA/CDS signature (20–100 KB, 350–500px) and photo (20–200 KB) offline in your browser with optional Name & Date stamp.",
+      "subtitle": "Built around 2026 UPSC portal limits: JPG format, 350–500px signature framing, and strict 20–100 KB / 20–200 KB file bounds.",
+      "defaults": {
+        "presetId": "upsc-sig",
+        "maxKb": 95,
+        "minKb": 22,
+        "width": 450,
+        "height": 350,
+        "format": "image/jpeg",
+        "enhanceSig": true,
+        "addStamp": false
+      },
+      "specs": [
+        { "label": "Signature Size", "value": "20 KB – 100 KB (JPG)" },
+        { "label": "Pixel Range", "value": "350 px – 500 px" },
+        { "label": "Photo Limit (if uploaded)", "value": "20 KB – 200 KB (JPG)" }
+      ],
+      "faqs": [
+        {
+          "q": "Can I switch between UPSC Signature and Photo size?",
+          "a": "Yes. Use the preset dropdown or adjust width/height and KB limits directly in the control strip."
+        },
+        {
+          "q": "Can I add my Name and Date of Photo (DOP)?",
+          "a": "Yes. Toggle 'Add Name & Date Stamp' to add a crisp caption bar at the bottom of your photo."
+        }
+      ]
+    },
+    {
+      "slug": "pan-card-photo-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "ID Utility",
+      "title": "PAN Card Photo & Signature Resizer",
+      "seoTitle": "PAN Card Photo & Signature Resizer (NSDL / Protean & UTIITSL)",
+      "metaDescription": "Resize PAN card photo (20–50 KB, 3.5×4.5 cm) and signature (10–20 KB) privately on your device without uploading ID photos online.",
+      "subtitle": "Protects your sensitive ID photos by formatting NSDL/Protean & UTI dimensions locally on your device.",
+      "defaults": {
+        "presetId": "pan-photo",
+        "maxKb": 48,
+        "minKb": 20,
+        "width": 276,
+        "height": 354,
+        "format": "image/jpeg",
+        "enhanceSig": false,
+        "addStamp": false
+      },
+      "specs": [
+        { "label": "Photo Size", "value": "20 KB – 50 KB (3.5 × 4.5 cm)" },
+        { "label": "Signature Size", "value": "10 KB – 20 KB (UTI) / up to 50 KB (Protean)" },
+        { "label": "Security", "value": "Zero Server Upload — Safe for ID Docs" }
+      ],
+      "faqs": [
+        {
+          "q": "Why should I avoid uploading PAN or Passport photos to random websites?",
+          "a": "ID photos and signatures are sensitive KYC assets. LocalVault processes your files strictly inside browser memory so copies never sit on third-party servers."
+        },
+        {
+          "q": "What dimensions work for 3.5 cm × 4.5 cm at 200 DPI?",
+          "a": "3.5 cm × 4.5 cm corresponds to roughly 276 × 354 pixels at 200 DPI, which this preset applies automatically."
+        }
+      ]
+    },
+    {
+      "slug": "passport-visa-photo-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Global USD",
+      "title": "US Visa & Passport Photo Resizer",
+      "seoTitle": "US Visa & Passport Photo Resizer (600×600px, Under 240 KB JPG)",
+      "metaDescription": "Crop and compress US DS-160 Visa and Passport photos to exact 600×600 px (2×2 inch) square JPEG under 240 KB — 100% locally.",
+      "subtitle": "Smart center-crop to exact 2×2 inch (600×600 px) square JPEG under 240 KB for US Visa & global passport portals.",
+      "defaults": {
+        "presetId": "us-visa",
+        "maxKb": 230,
+        "minKb": 50,
+        "width": 600,
+        "height": 600,
+        "format": "image/jpeg",
+        "enhanceSig": false,
+        "addStamp": false
+      },
+      "specs": [
+        { "label": "Dimensions", "value": "600 × 600 px (2 × 2 inch square)" },
+        { "label": "Max File Size", "value": "Under 240 KB" },
+        { "label": "Format", "value": "JPEG (sRGB)" }
+      ],
+      "faqs": [
+        {
+          "q": "Does it stretch rectangular photos into a square?",
+          "a": "No. When Cover Crop mode is active, it preserves proportions and trims excess edges evenly from center."
+        },
+        {
+          "q": "Can I also resize for Schengen/UK 35×45 mm photos?",
+          "a": "Yes, enter 413 × 531 px in the custom dimensions box for crisp 300 DPI 35×45 mm prints."
+        }
+      ]
+    },
+    {
+      "slug": "webp-image-optimizer",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Web & SEO",
+      "title": "WebP Website Image Optimizer",
+      "seoTitle": "Convert & Compress Images to WebP Under 100 KB — Core Web Vitals",
+      "metaDescription": "Convert heavy PNG and JPG assets into ultra-light WebP images under 100 KB for faster blogs, Shopify stores, and SEO rankings.",
+      "subtitle": "Shrink hero photos and product shots to fast-loading WebP under 100 KB for higher Google PageSpeed scores.",
+      "defaults": {
+        "presetId": "webp-100kb",
+        "maxKb": 100,
+        "minKb": 10,
+        "width": 1200,
+        "height": 0,
+        "format": "image/webp",
+        "enhanceSig": false,
+        "addStamp": false
+      },
+      "specs": [
+        { "label": "Max Width", "value": "1200 px (aspect preserved)" },
+        { "label": "Target Size", "value": "Under 100 KB" },
+        { "label": "Format", "value": "Modern WebP" }
+      ],
+      "faqs": [
+        {
+          "q": "Why convert JPG/PNG to WebP?",
+          "a": "WebP typically produces 25–35% smaller files than JPEG at equivalent perceptual clarity, directly improving Largest Contentful Paint (LCP)."
+        },
+        {
+          "q": "Does it preserve aspect ratio when only Width is set?",
+          "a": "Yes. Leaving Height at 0 scales the height proportionally from your chosen Width."
+        }
+      ]
+    },
+    {
+      "slug": "add-name-date-to-photo",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Exam Ready",
+      "title": "Add Name & Date of Photo (DOP)",
+      "seoTitle": "Add Name & Date on Passport Photo Online Free (SSC / State PSC)",
+      "metaDescription": "Stamp crisp Name and Date of Photo (DOP) bar at the bottom of passport photos and compress to 20–50 KB JPG right in your browser.",
+      "subtitle": "Adds a neat white caption strip with your full name and photo date, then exports at exact form KB limits.",
+      "defaults": {
+        "presetId": "name-dop",
+        "maxKb": 48,
+        "minKb": 20,
+        "width": 350,
+        "height": 450,
+        "format": "image/jpeg",
+        "enhanceSig": false,
+        "addStamp": true
+      },
+      "specs": [
+        { "label": "Caption Strip", "value": "Name + Date of Photo (DOP)" },
+        { "label": "Dimensions", "value": "350 × 450 px (3.5 × 4.5 cm ratio)" },
+        { "label": "File Size", "value": "20 KB – 48 KB JPEG" }
+      ],
+      "faqs": [
+        {
+          "q": "Can I customize the date format?",
+          "a": "Yes. Type any text such as 'DOP: 27-12-2026' or '27 Dec 2026' directly in the Date field."
+        },
+        {
+          "q": "Does the caption overlap my chin or face?",
+          "a": "The stamp renders in a clean white margin band along the bottom edge with bold legible typography."
+        }
+      ]
+    },
+    {
+      "slug": "merge-pdf-offline",
+      "category": "Private PDF Suite",
+      "tool": "pdf-merge",
+      "badge": "Zero Upload",
+      "title": "Merge PDF Files Offline",
+      "seoTitle": "Merge PDF Files Online Without Uploading — 100% Private Browser Tool",
+      "metaDescription": "Combine bank statements, KYC documents, certificates, or contracts into one PDF directly in your browser. Zero server uploads or page limits.",
+      "subtitle": "Reorder and combine multiple PDFs seamlessly using local browser memory — ideal for sensitive banking, tax, and HR files.",
+      "defaults": {},
+      "specs": [
+        { "label": "Processing Engine", "value": "Local PDF-Lib (In-Browser)" },
+        { "label": "File Privacy", "value": "Never sent over the network" },
+        { "label": "Page Reordering", "value": "Instant Up / Down sequence control" }
+      ],
+      "faqs": [
+        {
+          "q": "How is this safer than standard online PDF mergers?",
+          "a": "Traditional websites upload your PDFs to cloud servers for processing. LocalVault merges your documents locally inside JavaScript memory on your own machine."
+        },
+        {
+          "q": "Is there a watermark or maximum file limit?",
+          "a": "No watermarks, no login, and no artificial file count caps."
+        }
+      ]
+    },
+    {
+      "slug": "split-pdf-pages",
+      "category": "Private PDF Suite",
+      "tool": "pdf-split",
+      "badge": "Zero Upload",
+      "title": "Split & Extract PDF Pages",
+      "seoTitle": "Split PDF & Extract Specific Pages Offline — Free Private Tool",
+      "metaDescription": "Extract selected page ranges (like 1-3, 5) or burst every page into individual PDFs safely inside your browser without uploading.",
+      "subtitle": "Pull exact pages out of bulky statements, manuals, or applications with zero cloud uploads.",
+      "defaults": {},
+      "specs": [
+        { "label": "Modes", "value": "Custom Range (e.g. 1-3, 5) or All Individual Pages" },
+        { "label": "Output Quality", "value": "Lossless vector/text page extraction" },
+        { "label": "Privacy", "value": "100% Client-Side" }
+      ],
+      "faqs": [
+        {
+          "q": "Does extracting pages reduce text sharpness?",
+          "a": "No. Pages are copied structurally via PDF-Lib so selectable text and vector lines stay identical to the source PDF."
+        },
+        {
+          "q": "Can I enter non-consecutive ranges?",
+          "a": "Yes. Enter comma-separated numbers and ranges such as '1, 3-5, 8'."
+        }
+      ]
+    },
+    {
+      "slug": "images-to-pdf-under-200kb",
+      "category": "Private PDF Suite",
+      "tool": "img-to-pdf",
+      "badge": "Portal Ready",
+      "title": "Images to Compact PDF (Under 200 KB)",
+      "seoTitle": "Convert JPG / PNG Scans to PDF Under 200 KB — Private Offline Tool",
+      "metaDescription": "Turn multi-page phone scans, mark sheets, and Aadhaar/ID images into a clean A4 PDF compressed cleanly for govt and job portal size limits.",
+      "subtitle": "Combine multiple document photos into a crisp A4 PDF with smart quality presets for 200 KB / 500 KB / 1 MB portal limits.",
+      "defaults": {
+        "pageSize": "A4",
+        "margin": "18",
+        "qualityPreset": "compact-200"
+      },
+      "specs": [
+        { "label": "Supported Inputs", "value": "JPG, PNG, WebP (Multi-page)" },
+        { "label": "Page Sizes", "value": "A4, US Letter, or Fit to Image" },
+        { "label": "Size Optimization", "value": "Automatic target KB scaling" }
+      ],
+      "faqs": [
+        {
+          "q": "How do I keep a 3-page mark sheet PDF under 200 KB?",
+          "a": "Select 'Compact (~200 KB Target)' mode. The builder optimizes resolution and JPEG compression across pages automatically before packaging the PDF."
+        },
+        {
+          "q": "Can I rearrange page order before exporting?",
+          "a": "Yes, move any uploaded image up or down before clicking Build PDF."
+        }
+      ]
+    },
+    {
+      "slug": "compress-pdf-scans",
+      "category": "Private PDF Suite",
+      "tool": "img-to-pdf",
+      "badge": "Fast Export",
+      "title": "Compact Multi-Page Document PDF Builder",
+      "seoTitle": "Create Lightweight PDFs Under 500 KB from Photos — No Upload",
+      "metaDescription": "Convert high-resolution camera photos of contracts, receipts, and certificates into lightweight, crisp PDFs under 500 KB locally.",
+      "subtitle": "Balanced compression mode keeps handwritten signatures and printed numbers razor sharp while slashing MB files down to KB.",
+      "defaults": {
+        "pageSize": "A4",
+        "margin": "24",
+        "qualityPreset": "balanced-500"
+      },
+      "specs": [
+        { "label": "Recommended Use", "value": "KYC, Invoices, Property & College Docs" },
+        { "label": "Target Output", "value": "Balanced (~500 KB) or High Quality" },
+        { "label": "Privacy", "value": "Zero Server Storage" }
+      ],
+      "faqs": [
+        {
+          "q": "Why convert mobile camera photos instead of uploading raw 8 MB JPEGs?",
+          "a": "Raw smartphone photos are 4–8 MB each and rejected by email or portal attachments. Downsampling to clean A4 print density reduces size by 90%+."
+        }
+      ]
+    },
+    {
+      "slug": "gst-invoice-generator-india",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "High RPM B2B",
+      "title": "Free GST Invoice PDF Generator (with UPI QR)",
+      "seoTitle": "Free GST Invoice Generator India (CGST/SGST/IGST + UPI QR Code PDF)",
+      "metaDescription": "Create GST-ready Indian freelancer and small business invoices with automatic CGST+SGST or IGST split, scannable UPI QR code, and instant PDF export.",
+      "subtitle": "Auto-calculates intra-state CGST+SGST or inter-state IGST, embeds a live scannable UPI payment QR code, and exports a clean PDF.",
+      "defaults": {
+        "docMode": "invoice",
+        "currency": "INR",
+        "taxMode": "cgst-sgst",
+        "taxRate": 18
+      },
+      "specs": [
+        { "label": "Tax Modes", "value": "CGST + SGST Split, IGST, or Zero/Export" },
+        { "label": "UPI Integration", "value": "Auto-embeds scannable UPI QR inside PDF" },
+        { "label": "Data Storage", "value": "Browser-only (No account required)" }
+      ],
+      "faqs": [
+        {
+          "q": "Does the downloaded PDF include a working UPI QR code?",
+          "a": "Yes. When you enter your UPI ID in INR mode, a real scannable UPI QR code pre-filled with the exact grand total is embedded right onto the PDF invoice."
+        },
+        {
+          "q": "Should freelancers select CGST+SGST or IGST?",
+          "a": "Use CGST+SGST when your client is in the same state, and IGST for clients in a different Indian state. For foreign clients (Export of Services under LUT), set tax to None / 0%."
+        }
+      ]
+    },
+    {
+      "slug": "freelance-usd-invoice-generator",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "Global B2B",
+      "title": "International Freelancer Invoice Generator",
+      "seoTitle": "Free Freelance Invoice PDF Generator (USD, EUR, GBP) — Instant Download",
+      "metaDescription": "Generate clean, agency-grade PDF invoices in USD, EUR, or GBP with itemized hours, tax fields, and payment terms in seconds. Zero login required.",
+      "subtitle": "Built for remote contractors, designers, and developers billing global clients in USD, EUR, or GBP.",
+      "defaults": {
+        "docMode": "invoice",
+        "currency": "USD",
+        "taxMode": "none",
+        "taxRate": 0
+      },
+      "specs": [
+        { "label": "Currencies", "value": "USD ($), EUR (€), GBP (£), INR (₹)" },
+        { "label": "Line Items", "value": "Unlimited dynamic rows & automatic totals" },
+        { "label": "Export", "value": "Crisp vector A4 PDF via PDF-Lib" }
+      ],
+      "faqs": [
+        {
+          "q": "Are client names and invoice rates saved on your servers?",
+          "a": "Never. Everything is rendered and exported locally inside your browser session."
+        }
+      ]
+    },
+    {
+      "slug": "hra-rent-receipt-generator",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "Tax Season",
+      "title": "HRA Rent Receipt PDF Generator",
+      "seoTitle": "Free HRA Rent Receipt Generator PDF (Income Tax Exemption Ready)",
+      "metaDescription": "Generate formatted monthly or consolidated HRA rent receipts with landlord PAN validation alert and instant PDF download for HR / IT submission.",
+      "subtitle": "Clean, HR-ready rent receipt PDFs with automatic check for the ₹1,00,000/year Landlord PAN rule.",
+      "defaults": {
+        "docMode": "hra"
+      },
+      "specs": [
+        { "label": "PAN Threshold Alert", "value": "Auto-flags if annual rent exceeds ₹1,00,000" },
+        { "label": "Included Fields", "value": "Tenant, Landlord, PAN, Address, Period, Signature line" },
+        { "label": "Output", "value": "Print & HR-submission ready PDF" }
+      ],
+      "faqs": [
+        {
+          "q": "When is Landlord PAN mandatory for HRA claims?",
+          "a": "Under Indian Income Tax rules, if your annual rent exceeds ₹1,00,000 (above ₹8,333/month), providing the landlord's PAN is generally required when claiming HRA."
+        },
+        {
+          "q": "Can I generate multi-month receipts at once?",
+          "a": "Yes. Choose the period and number of months, and each receipt block prints cleanly on the PDF."
+        }
+      ]
+    },
+    {
+      "slug": "upi-qr-code-generator",
+      "category": "Creator & Quick Tools",
+      "tool": "doc-gen",
+      "badge": "Instant PNG",
+      "title": "UPI Payment & Link QR Code Generator",
+      "seoTitle": "Free UPI QR Code Generator (Fixed Amount + Shop Name) & URL QR",
+      "metaDescription": "Create crisp, ad-free UPI payment QR codes (works with GPay, PhonePe, Paytm, BHIM) or website link QR codes and download high-res PNG.",
+      "subtitle": "Generate clean, non-expiring static UPI or URL QR codes locally — zero tracking redirects.",
+      "defaults": {
+        "docMode": "qr"
+      },
+      "specs": [
+        { "label": "QR Types", "value": "BHIM / UPI Deep Link & Standard URL/Text" },
+        { "label": "Tracking", "value": "Zero intermediate redirect links — never expires" },
+        { "label": "Download", "value": "High-contrast 512×512 PNG" }
+      ],
+      "faqs": [
+        {
+          "q": "Do these UPI QR codes ever expire?",
+          "a": "No. Unlike dynamic URL shortener QR generators, the UPI string is encoded directly into the QR pattern so it works permanently."
+        }
+      ]
+    }
+  ]
+}

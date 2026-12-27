@@ -1,0 +1,65 @@
+name: Daily Auto-Publish Tool & Deploy
+
+on:
+  schedule:
+    # Runs daily at 04:00 UTC (09:30 AM IST)
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages-daily-publish"
+  cancel-in-progress: false
+
+jobs:
+  publish_and_build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.CUSTOM_SITE_URL || format('https://{0}.github.io/{1}', github.repository_owner, github.event.repository.name) }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish next queued tool and rebuild static site
+        run: node scripts/publish-daily-tool.mjs
+
+      - name: Commit updated presets & backlog if changed
+        run: |
+          git config user.name "LocalVault Bot"
+          git config user.email "actions@users.noreply.github.com"
+          if ! git diff --quiet data/presets.json data/backlog.json; then
+            git add data/presets.json data/backlog.json
+            git commit -m "chore: auto-publish daily tool ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "No backlog changes to commit."
+          fi
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: publish_and_build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

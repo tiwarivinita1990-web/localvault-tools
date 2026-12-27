@@ -1,0 +1,574 @@
+{
+  "queue": [
+    {
+      "slug": "compress-image-to-100kb",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Global Web",
+      "title": "Compress Image to 100 KB Online",
+      "seoTitle": "Compress Image to 100 KB Online Free — Exact KB & Zero Upload",
+      "metaDescription": "Shrink photos and web graphics cleanly under 100 KB directly in your browser. Zero cloud uploads, unlimited free exports.",
+      "subtitle": "Balanced sharpness and speed — ideal for websites, job applications, and KYC documents under 100 KB.",
+      "defaults": { "presetId": "exact-100kb", "maxKb": 100, "minKb": 30, "width": 0, "height": 0, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Target File Size", "value": "Under 100 KB (30–100 KB)" },
+        { "label": "Format", "value": "JPEG / JPG or WebP" },
+        { "label": "Privacy", "value": "100% Browser-Side" }
+      ],
+      "faqs": [
+        { "q": "Does compressing under 100 KB blur text or documents?", "a": "Binary-search quality selection preserves maximum sharpness right up to the 100 KB ceiling before adjusting dimensions." }
+      ]
+    },
+    {
+      "slug": "ibps-po-clerk-signature-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Banking Exam",
+      "title": "IBPS & SBI Signature Resizer (140×60 px)",
+      "seoTitle": "IBPS PO / Clerk & SBI Signature Resizer (10–20 KB, 140×60 px)",
+      "metaDescription": "Format your IBPS PO, Clerk, and SBI application signature to exact 140×60 px and 10–20 KB JPEG locally in your browser.",
+      "subtitle": "Pre-configured for Indian banking exam portals (140×60 px, 10–20 KB JPG) with white-paper ink cleanup.",
+      "defaults": { "presetId": "ibps-sig", "maxKb": 20, "minKb": 10, "width": 140, "height": 60, "format": "image/jpeg", "enhanceSig": true, "addStamp": false },
+      "specs": [
+        { "label": "Signature Dimensions", "value": "140 × 60 px" },
+        { "label": "File Size Limit", "value": "10 KB – 20 KB" },
+        { "label": "Format", "value": "JPG / JPEG (Black ink on white paper)" }
+      ],
+      "faqs": [
+        { "q": "Is 140×60 px valid for both IBPS and SBI forms?", "a": "Yes, IBPS and SBI recruitment notices traditionally specify 140×60 px within 10–20 KB." }
+      ]
+    },
+    {
+      "slug": "schengen-uk-visa-photo-35x45mm",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Global Travel",
+      "title": "Schengen & UK Visa Photo Resizer (35×45 mm)",
+      "seoTitle": "Schengen, UK & Europe Visa Photo Resizer (35×45 mm, 413×531 px)",
+      "metaDescription": "Crop and resize digital visa photos to exact 35×45 mm (413×531 px at 300 DPI) under 200 KB privately inside your browser.",
+      "subtitle": "Center-crops portraits cleanly to 35×45 mm (413×531 px) standard for UK, Schengen, Australia, and Singapore applications.",
+      "defaults": { "presetId": "schengen-35x45", "maxKb": 190, "minKb": 30, "width": 413, "height": 531, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Print Ratio", "value": "35 × 45 mm (413 × 531 px @ 300 DPI)" },
+        { "label": "File Size", "value": "30 KB – 190 KB JPEG" },
+        { "label": "Privacy", "value": "Zero Server Storage" }
+      ],
+      "faqs": [
+        { "q": "Why 413 × 531 pixels?", "a": "At 300 DPI print density, 35 mm × 45 mm equals exactly 413 × 531 pixels." }
+      ]
+    },
+    {
+      "slug": "shopify-product-image-webp",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "E-Commerce",
+      "title": "Shopify & Etsy Product Image WebP Optimizer",
+      "seoTitle": "Optimize Shopify & Etsy Product Photos to Square WebP Under 120 KB",
+      "metaDescription": "Resize e-commerce product shots to crisp 1024×1024 square WebP under 120 KB for faster store speed and higher conversions.",
+      "subtitle": "Standardizes product listings to crisp 1024×1024 px WebP under 120 KB — zero external upload.",
+      "defaults": { "presetId": "shopify-webp", "maxKb": 120, "minKb": 15, "width": 1024, "height": 1024, "format": "image/webp", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Dimensions", "value": "1024 × 1024 px (1:1 Square)" },
+        { "label": "Format", "value": "Modern WebP" },
+        { "label": "Target Weight", "value": "Under 120 KB" }
+      ],
+      "faqs": [
+        { "q": "Does Shopify accept WebP uploads?", "a": "Yes, Shopify, WooCommerce, and Etsy support WebP and deliver noticeably faster mobile page loads." }
+      ]
+    },
+    {
+      "slug": "neet-ug-signature-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "NTA Spec",
+      "title": "NEET UG & NTA Signature Resizer (10–30 KB)",
+      "seoTitle": "NEET UG Signature Resizer Online (10–30 KB JPG) — Browser Only",
+      "metaDescription": "Compress scanned signatures to 10–30 KB JPEG with white-paper contrast cleanup for NTA NEET UG and JEE applications.",
+      "subtitle": "Targets 10–30 KB JPEG with white-paper background enhancement for clean NTA portal uploads.",
+      "defaults": { "presetId": "neet-sig", "maxKb": 28, "minKb": 10, "width": 350, "height": 140, "format": "image/jpeg", "enhanceSig": true, "addStamp": false },
+      "specs": [
+        { "label": "File Size", "value": "10 KB – 28 KB" },
+        { "label": "Format", "value": "JPEG / JPG" },
+        { "label": "Enhancement", "value": "White Paper Contrast Boost Enabled" }
+      ],
+      "faqs": [
+        { "q": "Can I also use this for NTA JEE Main signature?", "a": "Yes, adjust Max Target Size if your notice specifies 30 KB or 50 KB." }
+      ]
+    },
+    {
+      "slug": "neet-ug-postcard-photo-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "NTA Spec",
+      "title": "NEET Postcard Size Photo Resizer (4×6 in)",
+      "seoTitle": "NEET UG Postcard Photo Resizer (4×6 Inch, 10–200 KB JPG)",
+      "metaDescription": "Resize 4×6 inch postcard photos (600×900 px) within 10–200 KB JPEG privately on your device.",
+      "subtitle": "Exact 2:3 postcard aspect ratio (600×900 px) compressed cleanly under 200 KB.",
+      "defaults": { "presetId": "neet-postcard", "maxKb": 180, "minKb": 20, "width": 600, "height": 900, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Aspect Ratio", "value": "4 × 6 inch (600 × 900 px)" },
+        { "label": "File Size", "value": "20 KB – 180 KB" },
+        { "label": "Format", "value": "JPEG" }
+      ],
+      "faqs": [
+        { "q": "Can I add Name and Date on the postcard photo?", "a": "Yes, tick 'Add Name & Date of Photo (DOP) strip' below the uploader." }
+      ]
+    },
+    {
+      "slug": "youtube-thumbnail-compressor-under-2mb",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Creators",
+      "title": "YouTube Thumbnail Resizer (1280×720, <2 MB)",
+      "seoTitle": "YouTube Thumbnail Compressor Under 2 MB (1280×720 px JPG/WebP)",
+      "metaDescription": "Resize oversized PNG thumbnails to exact 1280×720 HD resolution strictly below YouTube's 2 MB upload cap locally.",
+      "subtitle": "Fixes YouTube's 'File is bigger than 2 MB' error by exporting crisp 1280×720 thumbnails in seconds.",
+      "defaults": { "presetId": "yt-thumb", "maxKb": 1850, "minKb": 100, "width": 1280, "height": 720, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Resolution", "value": "1280 × 720 px (16:9 HD)" },
+        { "label": "Upload Cap", "value": "Under 2 MB (1,850 KB target)" },
+        { "label": "Privacy", "value": "Processed Locally" }
+      ],
+      "faqs": [
+        { "q": "Why do Canva/Photoshop PNG thumbnails exceed 2 MB?", "a": "Uncompressed 1080p/4K PNGs often cross 3–5 MB. Exporting 1280×720 high-quality JPEG keeps text crisp well under 2 MB." }
+      ]
+    },
+    {
+      "slug": "igst-interstate-invoice-generator",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "India GST",
+      "title": "Inter-State IGST Invoice PDF Generator",
+      "seoTitle": "Free IGST Invoice Generator India (18% Inter-State + UPI QR PDF)",
+      "metaDescription": "Generate clean Indian inter-state IGST tax invoices with GSTIN, itemized tax calculation, and embedded UPI payment QR code.",
+      "subtitle": "Pre-configured for out-of-state Indian B2B clients with 18% IGST and instant PDF + UPI QR export.",
+      "defaults": { "docMode": "invoice", "currency": "INR", "taxMode": "igst", "taxRate": 18 },
+      "specs": [
+        { "label": "Tax Structure", "value": "IGST (Inter-State Supply)" },
+        { "label": "Payment QR", "value": "Embedded UPI QR on PDF" },
+        { "label": "Privacy", "value": "Browser-Only" }
+      ],
+      "faqs": [
+        { "q": "When should I issue an IGST invoice instead of CGST+SGST?", "a": "When your registered business state differs from the client's place of supply state." }
+      ]
+    },
+    {
+      "slug": "freelance-eur-invoice-generator",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "Global EUR",
+      "title": "Euro (EUR) Freelancer Invoice Generator",
+      "seoTitle": "Free EUR Invoice Generator for European Clients — Instant PDF",
+      "metaDescription": "Create clean Euro (€) consulting and freelance invoices for EU clients and download print-ready PDFs with zero signup.",
+      "subtitle": "Pre-set to EUR currency for agencies, designers, and remote developers billing European companies.",
+      "defaults": { "docMode": "invoice", "currency": "EUR", "taxMode": "none", "taxRate": 0 },
+      "specs": [
+        { "label": "Currency", "value": "EUR (€)" },
+        { "label": "Line Items", "value": "Unlimited rows" },
+        { "label": "Export", "value": "Vector PDF" }
+      ],
+      "faqs": [
+        { "q": "Can I add EU VAT % if needed?", "a": "Yes, switch Tax Type from No Tax and enter your applicable VAT percentage." }
+      ]
+    },
+    {
+      "slug": "aadhaar-kyc-pdf-merger",
+      "category": "Private PDF Suite",
+      "tool": "pdf-merge",
+      "badge": "Zero Upload",
+      "title": "Combine KYC, Aadhaar & PAN PDFs Offline",
+      "seoTitle": "Merge KYC, Aadhaar, PAN & Income PDFs Without Uploading Online",
+      "metaDescription": "Safely merge sensitive ID, PAN, bank statement, and KYC PDF files locally in your browser without exposing documents to cloud servers.",
+      "subtitle": "Designed for confidential KYC bundles — zero bytes ever leave your computer or phone.",
+      "defaults": {},
+      "specs": [
+        { "label": "Engine", "value": "In-Browser PDF-Lib" },
+        { "label": "Network Transfer", "value": "0 KB Uploaded" },
+        { "label": "Reordering", "value": "Up / Down Queue Controls" }
+      ],
+      "faqs": [
+        { "q": "Is it safe for Aadhaar and bank statements?", "a": "Yes. Unlike server-side PDF mergers, LocalVault never transmits your files across the network." }
+      ]
+    },
+    {
+      "slug": "marksheet-images-to-pdf-under-500kb",
+      "category": "Private PDF Suite",
+      "tool": "img-to-pdf",
+      "badge": "Admissions",
+      "title": "Marksheet Photos to PDF Under 500 KB",
+      "seoTitle": "Convert Marksheet & Certificate Photos to PDF Under 500 KB",
+      "metaDescription": "Turn multi-page college mark sheets and degree certificate photos into a crisp A4 PDF compressed cleanly under 500 KB.",
+      "subtitle": "Pre-configured Balanced (~500 KB) A4 mode keeps grades and stamps readable while staying compact.",
+      "defaults": { "pageSize": "A4", "margin": "18", "qualityPreset": "balanced-500" },
+      "specs": [
+        { "label": "Page Size", "value": "A4 Print" },
+        { "label": "Compression Target", "value": "~500 KB Total PDF" },
+        { "label": "Inputs", "value": "JPG, PNG, WebP" }
+      ],
+      "faqs": [
+        { "q": "What if a portal limits PDFs to 200 KB?", "a": "Switch Size Target to 'Compact (~200 KB)' before clicking Build PDF Locally." }
+      ]
+    },
+    {
+      "slug": "passport-seva-photo-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "ID Utility",
+      "title": "Passport Seva & Visa Square Photo Resizer",
+      "seoTitle": "Passport Photo Resizer Online (2×2 Inch, 600×600 px Under 300 KB)",
+      "metaDescription": "Format clean 2×2 inch square passport photos under 300 KB JPEG directly in browser with zero privacy risk.",
+      "subtitle": "Center-crops portraits to 600×600 px JPEG under 300 KB cleanly without uploading ID photos.",
+      "defaults": { "presetId": "passport-sq", "maxKb": 280, "minKb": 40, "width": 600, "height": 600, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Dimensions", "value": "600 × 600 px (2 × 2 inch)" },
+        { "label": "Size", "value": "40 KB – 280 KB JPEG" },
+        { "label": "Privacy", "value": "Local Browser Memory" }
+      ],
+      "faqs": [
+        { "q": "Can I also use 350×350 px?", "a": "Yes, simply type 350 in Width and Height." }
+      ]
+    },
+    {
+      "slug": "compress-jpeg-to-15kb",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Strict Limit",
+      "title": "Compress JPEG to 15 KB Online",
+      "seoTitle": "Compress JPEG / JPG Under 15 KB Free — Exact KB Tool",
+      "metaDescription": "Shrink signatures and small thumbnails strictly below 15 KB JPEG in seconds inside your browser.",
+      "subtitle": "Built for strict govt & scholarship portals requiring files between 5 KB and 15 KB.",
+      "defaults": { "presetId": "exact-15kb", "maxKb": 15, "minKb": 5, "width": 0, "height": 0, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Max Size", "value": "15 KB (5–15 KB)" },
+        { "label": "Format", "value": "JPEG" },
+        { "label": "Method", "value": "Iterative Quality + Auto Scale" }
+      ],
+      "faqs": [
+        { "q": "What if my photo is 4000 px wide?", "a": "The compressor automatically reduces dimensions proportionally if lowest JPEG quality still exceeds 15 KB." }
+      ]
+    },
+    {
+      "slug": "ibps-photo-resizer-20-50kb",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Banking Exam",
+      "title": "IBPS & Banking Photo Resizer (200×230 px)",
+      "seoTitle": "IBPS PO / Clerk Photo Resizer (200×230 px, 20–50 KB JPG)",
+      "metaDescription": "Resize passport photos to exact 200×230 px and 20–50 KB JPEG for banking and clerical recruitment forms.",
+      "subtitle": "Pre-loaded with 200×230 px and 20–50 KB bounds for crisp banking portal uploads.",
+      "defaults": { "presetId": "ibps-photo", "maxKb": 48, "minKb": 20, "width": 200, "height": 230, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Dimensions", "value": "200 × 230 px" },
+        { "label": "Size Range", "value": "20 KB – 48 KB JPEG" },
+        { "label": "Privacy", "value": "100% Local" }
+      ],
+      "faqs": [
+        { "q": "Does it keep face centered?", "a": "Yes, cover-crop trims edges symmetrically from center." }
+      ]
+    },
+    {
+      "slug": "freelance-gbp-invoice-generator",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "Global GBP",
+      "title": "UK Pound (GBP) Invoice PDF Generator",
+      "seoTitle": "Free GBP Invoice Generator for UK Clients — Clean PDF Export",
+      "metaDescription": "Generate professional British Pound (£) freelance invoices in seconds and export crisp PDFs locally without accounts.",
+      "subtitle": "Tailored for remote consultants and agencies billing UK-based clients in GBP (£).",
+      "defaults": { "docMode": "invoice", "currency": "GBP", "taxMode": "none", "taxRate": 0 },
+      "specs": [
+        { "label": "Currency", "value": "GBP (£)" },
+        { "label": "Output", "value": "Instant PDF" },
+        { "label": "Account Needed", "value": "None" }
+      ],
+      "faqs": [
+        { "q": "Can I switch currencies later?", "a": "Yes, change Currency anytime in the top dropdown." }
+      ]
+    },
+    {
+      "slug": "linkedin-banner-image-optimizer",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Social & B2B",
+      "title": "LinkedIn Profile Banner Resizer (1584×396 px)",
+      "seoTitle": "LinkedIn Cover Banner Resizer & Optimizer (1584×396 px)",
+      "metaDescription": "Crop and optimize LinkedIn profile cover images to exact 1584×396 px crisp JPEG or WebP locally.",
+      "subtitle": "Exact 4:1 LinkedIn cover dimensions (1584×396 px) under 300 KB without compression muddiness.",
+      "defaults": { "presetId": "linkedin-banner", "maxKb": 300, "minKb": 40, "width": 1584, "height": 396, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Dimensions", "value": "1584 × 396 px (4:1 Banner)" },
+        { "label": "Size", "value": "Under 300 KB" },
+        { "label": "Privacy", "value": "Zero Upload" }
+      ],
+      "faqs": [
+        { "q": "Why keep LinkedIn banners under 300 KB?", "a": "LinkedIn aggressively re-compresses heavy uploads; pre-optimizing preserves text crispness." }
+      ]
+    },
+    {
+      "slug": "driving-license-sarathi-photo-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Parivahan",
+      "title": "Sarathi Driving License Photo & Sig Resizer",
+      "seoTitle": "Sarathi Parivahan Driving License Photo Resizer (10–20 KB / 20–50 KB)",
+      "metaDescription": "Resize Driving License / Learner License photo and signature to exact Parivahan Sarathi portal KB limits privately.",
+      "subtitle": "Formats Sarathi Parivahan DL photos & signatures (20–50 KB / 10–20 KB) without uploading ID photos.",
+      "defaults": { "presetId": "sarathi-photo", "maxKb": 45, "minKb": 18, "width": 240, "height": 300, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Photo Size", "value": "18 KB – 45 KB JPEG" },
+        { "label": "Dimensions", "value": "240 × 300 px (Passport ratio)" },
+        { "label": "Privacy", "value": "Zero Server Upload" }
+      ],
+      "faqs": [
+        { "q": "How do I resize the DL signature instead?", "a": "Select the 'SSC Signature (10–20 KB)' chip and turn on Signature Contrast Boost." }
+      ]
+    },
+    {
+      "slug": "gate-exam-photo-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Engineering",
+      "title": "GATE Photo & Signature Resizer",
+      "seoTitle": "GATE Photo & Signature Size Resizer (3.5×4.5 cm, 5–200 KB JPG)",
+      "metaDescription": "Format GATE application passport photo and signature to exact JPEG dimensions and KB bounds offline in your browser.",
+      "subtitle": "Aspect-accurate 350×450 px JPEG export within GATE photo and signature KB limits.",
+      "defaults": { "presetId": "gate-photo", "maxKb": 180, "minKb": 20, "width": 350, "height": 450, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Dimensions", "value": "350 × 450 px (3.5 × 4.5 cm ratio)" },
+        { "label": "File Size", "value": "20 KB – 180 KB JPEG" },
+        { "label": "Format", "value": "JPG / JPEG" }
+      ],
+      "faqs": [
+        { "q": "Does GATE accept PNG?", "a": "Most GOAPS portals require JPEG/JPG; this tool defaults to JPEG." }
+      ]
+    },
+    {
+      "slug": "extract-first-page-of-pdf",
+      "category": "Private PDF Suite",
+      "tool": "pdf-split",
+      "badge": "Quick Split",
+      "title": "Extract First Page or Page Range from PDF",
+      "seoTitle": "Extract Page 1 or Custom Pages from PDF Offline — Free",
+      "metaDescription": "Pull out page 1, cover sheets, or specific invoice pages from large PDF documents locally in browser memory.",
+      "subtitle": "Pre-ready for pulling cover pages, receipts, or selected ranges without uploading confidential PDFs.",
+      "defaults": { "defaultRange": "1" },
+      "specs": [
+        { "label": "Extraction", "value": "Lossless Vector Copy" },
+        { "label": "Syntax", "value": "1, 2-4, 7" },
+        { "label": "Privacy", "value": "100% Client-Side" }
+      ],
+      "faqs": [
+        { "q": "Can I extract multiple non-adjacent pages?", "a": "Yes, enter e.g. '1, 4, 7-9' and click Extract Selected Pages." }
+      ]
+    },
+    {
+      "slug": "email-attachment-image-compressor",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Office Tool",
+      "title": "Compress Heavy Photos for Email (<500 KB)",
+      "seoTitle": "Shrink Large Camera Photos Under 500 KB for Fast Email Sending",
+      "metaDescription": "Reduce 8 MB smartphone and DSLR photos down to crisp 1600 px JPEGs under 500 KB for fast Gmail/Outlook attachments.",
+      "subtitle": "Keeps high visual detail (up to 1600 px wide) while shrinking 10 MB camera photos under 500 KB.",
+      "defaults": { "presetId": "email-500kb", "maxKb": 480, "minKb": 80, "width": 1600, "height": 0, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Max Width", "value": "1600 px (aspect preserved)" },
+        { "label": "Target Size", "value": "Under 480 KB" },
+        { "label": "Format", "value": "JPEG" }
+      ],
+      "faqs": [
+        { "q": "Will photos still look sharp on laptops?", "a": "Yes, 1600 px wide JPEG under 500 KB looks indistinguishable from raw files on regular displays." }
+      ]
+    },
+    {
+      "slug": "export-lut-zero-gst-invoice-generator",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "Export B2B",
+      "title": "Export of Services (0% GST / LUT) USD Invoice",
+      "seoTitle": "Free Export of Services USD Invoice Generator (0% GST LUT India)",
+      "metaDescription": "Create clean USD invoices with zero tax for Indian freelancers and SaaS agencies exporting services under LUT.",
+      "subtitle": "Clean USD invoice layout ready for foreign remittance / FIRC documentation without signup.",
+      "defaults": { "docMode": "invoice", "currency": "USD", "taxMode": "none", "taxRate": 0 },
+      "specs": [
+        { "label": "Currency", "value": "USD ($)" },
+        { "label": "Tax Mode", "value": "0% / Export of Services" },
+        { "label": "Format", "value": "Clean A4 PDF" }
+      ],
+      "faqs": [
+        { "q": "Can I include my GSTIN on a 0% export invoice?", "a": "Yes, enter your GSTIN in the Tax ID field while keeping Tax Type as No Tax / Export." }
+      ]
+    },
+    {
+      "slug": "annual-hra-rent-receipt-generator",
+      "category": "Business & Tax Docs",
+      "tool": "doc-gen",
+      "badge": "Tax Planning",
+      "title": "Annual / Quarterly HRA Rent Receipt Maker",
+      "seoTitle": "Generate Quarterly & Annual HRA Rent Receipt PDFs Free",
+      "metaDescription": "Create consolidated quarterly or 12-month HRA rent receipt PDFs with automatic Landlord PAN threshold check.",
+      "subtitle": "Ideal for salaried professionals submitting year-end investment proofs to HR.",
+      "defaults": { "docMode": "hra" },
+      "specs": [
+        { "label": "Period Options", "value": "1 to 12 Months Consolidated" },
+        { "label": "PAN Check", "value": "Automatic >₹1,00,000 Alert" },
+        { "label": "Output", "value": "Printable PDF" }
+      ],
+      "faqs": [
+        { "q": "Are quarterly receipts accepted for HRA proof?", "a": "Most employers accept quarterly or monthly receipts accompanied by landlord PAN if annual rent exceeds ₹1 lakh." }
+      ]
+    },
+    {
+      "slug": "static-website-qr-code-generator",
+      "category": "Creator & Quick Tools",
+      "tool": "doc-gen",
+      "badge": "Zero Expiry",
+      "title": "Permanent Website & Menu QR Code Generator",
+      "seoTitle": "Free Permanent URL QR Code Generator (No Redirects, No Expiry)",
+      "metaDescription": "Create clean, non-expiring QR code PNGs for websites, portfolios, restaurant menus, and flyers directly in your browser.",
+      "subtitle": "Encodes your exact URL directly — never breaks or asks for a paid subscription later.",
+      "defaults": { "docMode": "qr", "qrType": "url" },
+      "specs": [
+        { "label": "Expiry", "value": "Never Expires (Direct Encoding)" },
+        { "label": "Export Format", "value": "Crisp PNG" },
+        { "label": "Privacy", "value": "Zero Link Tracking" }
+      ],
+      "faqs": [
+        { "q": "Why do some free QR sites stop working after 14 days?", "a": "They encode a paid redirect link instead of your URL. LocalVault encodes your actual URL directly." }
+      ]
+    },
+    {
+      "slug": "bank-statement-pdf-merger",
+      "category": "Private PDF Suite",
+      "tool": "pdf-merge",
+      "badge": "Finance Safe",
+      "title": "Merge Monthly Bank Statement PDFs Offline",
+      "seoTitle": "Combine Bank Statement PDFs Locally Without Cloud Upload",
+      "metaDescription": "Join 6 or 12 months of bank statement PDFs for loan or visa applications safely inside your browser with zero server upload.",
+      "subtitle": "Built for loan, mortgage, and visa document packs — sensitive financial data stays offline.",
+      "defaults": {},
+      "specs": [
+        { "label": "Privacy", "value": "Zero Network Transmission" },
+        { "label": "Order Control", "value": "Jan → Dec Reordering" },
+        { "label": "Watermarks", "value": "None" }
+      ],
+      "faqs": [
+        { "q": "Can I reorder monthly statements before merging?", "a": "Yes, use the Up/Down buttons next to each uploaded PDF." }
+      ]
+    },
+    {
+      "slug": "jee-main-photo-signature-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "NTA Spec",
+      "title": "JEE Main Photo Resizer (10–200 KB JPG)",
+      "seoTitle": "JEE Main Photo & Signature Resizer (10–200 KB JPG) — Offline",
+      "metaDescription": "Resize JEE Main passport photos between 10 KB and 200 KB JPEG locally on your device in seconds.",
+      "subtitle": "Clean 350×450 px JPG compression tuned for NTA JEE Main portal upload checks.",
+      "defaults": { "presetId": "jee-photo", "maxKb": 180, "minKb": 15, "width": 350, "height": 450, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Size Range", "value": "15 KB – 180 KB JPEG" },
+        { "label": "Dimensions", "value": "350 × 450 px" },
+        { "label": "Format", "value": "JPG / JPEG" }
+      ],
+      "faqs": [
+        { "q": "How do I prepare the JEE signature?", "a": "Set Max Target Size to 28 KB, Min Size to 5 KB, and enable Signature Contrast Boost." }
+      ]
+    },
+    {
+      "slug": "resume-photo-resize-square",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Career",
+      "title": "Resume & Portfolio Headshot Optimizer",
+      "seoTitle": "Resize Square Headshot for Resume, GitHub & Slack (400×400 px)",
+      "metaDescription": "Crop and compress profile headshots to crisp 400×400 px under 80 KB for resumes, CVs, and professional profiles.",
+      "subtitle": "Produces lightweight 400×400 px profile avatars under 80 KB so PDF resumes stay fast and small.",
+      "defaults": { "presetId": "resume-avatar", "maxKb": 75, "minKb": 15, "width": 400, "height": 400, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Dimensions", "value": "400 × 400 px" },
+        { "label": "Target Weight", "value": "Under 75 KB" },
+        { "label": "Privacy", "value": "Browser-Only" }
+      ],
+      "faqs": [
+        { "q": "Why optimize headshots before pasting into a CV?", "a": "Uncompressed phone portraits make PDF resumes exceed 2–5 MB portal caps." }
+      ]
+    },
+    {
+      "slug": "compress-image-to-300kb",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "High Clarity",
+      "title": "Compress Image Under 300 KB Online",
+      "seoTitle": "Compress High-Resolution Photos Under 300 KB — Free & Private",
+      "metaDescription": "Reduce large photos and scanned certificates strictly under 300 KB while preserving fine printed details.",
+      "subtitle": "Great balance when 100 KB feels tight and 1 MB is too large for portal or blog uploads.",
+      "defaults": { "presetId": "exact-300kb", "maxKb": 295, "minKb": 80, "width": 0, "height": 0, "format": "image/jpeg", "enhanceSig": false, "addStamp": false },
+      "specs": [
+        { "label": "Target Size", "value": "80 KB – 295 KB" },
+        { "label": "Format", "value": "JPEG / WebP" },
+        { "label": "Privacy", "value": "Local Memory" }
+      ],
+      "faqs": [
+        { "q": "Are dimensions preserved?", "a": "Yes, when Width and Height stay 0, original dimensions are preserved unless scaling is needed to cross below 295 KB." }
+      ]
+    },
+    {
+      "slug": "split-pdf-every-page",
+      "category": "Private PDF Suite",
+      "tool": "pdf-split",
+      "badge": "Batch Split",
+      "title": "Split Multi-Page PDF Into Single Pages",
+      "seoTitle": "Separate Every Page of a PDF Into Individual Files — Offline",
+      "metaDescription": "Burst multi-page statements, receipts, or forms into individual 1-page PDF files inside your browser with zero uploads.",
+      "subtitle": "Load any multi-page PDF and split every page locally in one click.",
+      "defaults": { "defaultRange": "1" },
+      "specs": [
+        { "label": "Output", "value": "1 PDF per source page" },
+        { "label": "Quality", "value": "Lossless vector copy" },
+        { "label": "Privacy", "value": "Zero Upload" }
+      ],
+      "faqs": [
+        { "q": "Does splitting change page layout?", "a": "No, each page keeps its exact original fonts, vector lines, and dimensions." }
+      ]
+    },
+    {
+      "slug": "shop-upi-payment-qr-standee-generator",
+      "category": "Creator & Quick Tools",
+      "tool": "doc-gen",
+      "badge": "India Business",
+      "title": "Merchant & Freelancer UPI Payment QR Maker",
+      "seoTitle": "Free UPI QR Generator for Shops, Invoices & Freelancers (PNG)",
+      "metaDescription": "Create a permanent, zero-fee UPI QR code PNG compatible with GPay, PhonePe, Paytm, and BHIM without third-party branding.",
+      "subtitle": "Generate clean merchant or fixed-amount UPI QR images in seconds.",
+      "defaults": { "docMode": "qr", "qrType": "upi" },
+      "specs": [
+        { "label": "Compatibility", "value": "GPay, PhonePe, Paytm, BHIM" },
+        { "label": "Fees", "value": "₹0 (Direct UPI Deep Link)" },
+        { "label": "Export", "value": "High-Contrast PNG" }
+      ],
+      "faqs": [
+        { "q": "Can I lock a fixed payment amount inside the QR?", "a": "Yes, enter a number in 'Fixed Amount in ₹' before downloading." }
+      ]
+    },
+    {
+      "slug": "state-psc-photo-name-date-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "State PSC",
+      "title": "State PSC Photo Resizer with Name & Date",
+      "seoTitle": "UPPSC / BPSC / State PSC Photo with Name & Date Maker (20–50 KB)",
+      "metaDescription": "Stamp applicant name and photo date (DOP) cleanly on passport photos and compress to 20–50 KB JPG for State PSC forms.",
+      "subtitle": "Combines a clean white Name + Date footer band with exact 20–50 KB JPG compression.",
+      "defaults": { "presetId": "state-psc-dop", "maxKb": 48, "minKb": 20, "width": 350, "height": 450, "format": "image/jpeg", "enhanceSig": false, "addStamp": true },
+      "specs": [
+        { "label": "Dimensions", "value": "350 × 450 px" },
+        { "label": "Size Range", "value": "20 KB – 48 KB JPEG" },
+        { "label": "Caption Strip", "value": "Name + DOP Included" }
+      ],
+      "faqs": [
+        { "q": "Can I edit the name and date text live?", "a": "Yes, type your full name and date into the Applicant Name and Date Text boxes." }
+      ]
+    }
+  ]
+}

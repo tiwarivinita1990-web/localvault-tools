@@ -1,0 +1,23 @@
+{
+  "name": "localvault-tools",
+  "version": "1.0.0",
+  "description": "100% client-side privacy-first image, PDF, and business document micro-tools with automated programmatic SEO page generation.",
+  "scripts": {
+    "build": "node scripts/build-site.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "publish:daily": "node scripts/publish-daily-tool.mjs",
+    "publish:dry": "node scripts/publish-daily-tool.mjs --dry-run"
+  },
+  "keywords": [
+    "privacy-tools",
+    "pdf-tools",
+    "image-compressor",
+    "programmatic-seo",
+    "static-site"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "qrcode-generator": "^2.0.4"
+  }
+}
