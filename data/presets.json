@@ -26,9 +26,18 @@
         "addStamp": false
       },
       "specs": [
-        { "label": "Target File Size", "value": "Under 20 KB (8–20 KB optimal)" },
-        { "label": "Output Format", "value": "JPEG / JPG or WebP" },
-        { "label": "Privacy", "value": "100% Browser-Side (HTML5 Canvas)" }
+        {
+          "label": "Target File Size",
+          "value": "Under 20 KB (8–20 KB optimal)"
+        },
+        {
+          "label": "Output Format",
+          "value": "JPEG / JPG or WebP"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% Browser-Side (HTML5 Canvas)"
+        }
       ],
       "faqs": [
         {
@@ -61,9 +70,18 @@
         "addStamp": false
       },
       "specs": [
-        { "label": "Target File Size", "value": "20 KB – 50 KB" },
-        { "label": "Output Format", "value": "JPEG / JPG" },
-        { "label": "Daily Limit", "value": "Unlimited (Offline capable)" }
+        {
+          "label": "Target File Size",
+          "value": "20 KB – 50 KB"
+        },
+        {
+          "label": "Output Format",
+          "value": "JPEG / JPG"
+        },
+        {
+          "label": "Daily Limit",
+          "value": "Unlimited (Offline capable)"
+        }
       ],
       "faqs": [
         {
@@ -96,9 +114,18 @@
         "addStamp": false
       },
       "specs": [
-        { "label": "File Size Limit", "value": "10 KB – 20 KB" },
-        { "label": "Aspect / Size", "value": "~4.0 cm × 2.0 cm (2:1, 320×160 px)" },
-        { "label": "Format & Paper", "value": "JPG only, black/blue ink on white paper" }
+        {
+          "label": "File Size Limit",
+          "value": "10 KB – 20 KB"
+        },
+        {
+          "label": "Aspect / Size",
+          "value": "~4.0 cm × 2.0 cm (2:1, 320×160 px)"
+        },
+        {
+          "label": "Format & Paper",
+          "value": "JPG only, black/blue ink on white paper"
+        }
       ],
       "faqs": [
         {
@@ -131,9 +158,18 @@
         "addStamp": false
       },
       "specs": [
-        { "label": "Signature Size", "value": "20 KB – 100 KB (JPG)" },
-        { "label": "Pixel Range", "value": "350 px – 500 px" },
-        { "label": "Photo Limit (if uploaded)", "value": "20 KB – 200 KB (JPG)" }
+        {
+          "label": "Signature Size",
+          "value": "20 KB – 100 KB (JPG)"
+        },
+        {
+          "label": "Pixel Range",
+          "value": "350 px – 500 px"
+        },
+        {
+          "label": "Photo Limit (if uploaded)",
+          "value": "20 KB – 200 KB (JPG)"
+        }
       ],
       "faqs": [
         {
@@ -166,9 +202,18 @@
         "addStamp": false
       },
       "specs": [
-        { "label": "Photo Size", "value": "20 KB – 50 KB (3.5 × 4.5 cm)" },
-        { "label": "Signature Size", "value": "10 KB – 20 KB (UTI) / up to 50 KB (Protean)" },
-        { "label": "Security", "value": "Zero Server Upload — Safe for ID Docs" }
+        {
+          "label": "Photo Size",
+          "value": "20 KB – 50 KB (3.5 × 4.5 cm)"
+        },
+        {
+          "label": "Signature Size",
+          "value": "10 KB – 20 KB (UTI) / up to 50 KB (Protean)"
+        },
+        {
+          "label": "Security",
+          "value": "Zero Server Upload — Safe for ID Docs"
+        }
       ],
       "faqs": [
         {
@@ -201,9 +246,18 @@
         "addStamp": false
       },
       "specs": [
-        { "label": "Dimensions", "value": "600 × 600 px (2 × 2 inch square)" },
-        { "label": "Max File Size", "value": "Under 240 KB" },
-        { "label": "Format", "value": "JPEG (sRGB)" }
+        {
+          "label": "Dimensions",
+          "value": "600 × 600 px (2 × 2 inch square)"
+        },
+        {
+          "label": "Max File Size",
+          "value": "Under 240 KB"
+        },
+        {
+          "label": "Format",
+          "value": "JPEG (sRGB)"
+        }
       ],
       "faqs": [
         {
@@ -236,9 +290,18 @@
         "addStamp": false
       },
       "specs": [
-        { "label": "Max Width", "value": "1200 px (aspect preserved)" },
-        { "label": "Target Size", "value": "Under 100 KB" },
-        { "label": "Format", "value": "Modern WebP" }
+        {
+          "label": "Max Width",
+          "value": "1200 px (aspect preserved)"
+        },
+        {
+          "label": "Target Size",
+          "value": "Under 100 KB"
+        },
+        {
+          "label": "Format",
+          "value": "Modern WebP"
+        }
       ],
       "faqs": [
         {
@@ -271,9 +334,18 @@
         "addStamp": true
       },
       "specs": [
-        { "label": "Caption Strip", "value": "Name + Date of Photo (DOP)" },
-        { "label": "Dimensions", "value": "350 × 450 px (3.5 × 4.5 cm ratio)" },
-        { "label": "File Size", "value": "20 KB – 48 KB JPEG" }
+        {
+          "label": "Caption Strip",
+          "value": "Name + Date of Photo (DOP)"
+        },
+        {
+          "label": "Dimensions",
+          "value": "350 × 450 px (3.5 × 4.5 cm ratio)"
+        },
+        {
+          "label": "File Size",
+          "value": "20 KB – 48 KB JPEG"
+        }
       ],
       "faqs": [
         {
@@ -297,9 +369,18 @@
       "subtitle": "Reorder and combine multiple PDFs seamlessly using local browser memory — ideal for sensitive banking, tax, and HR files.",
       "defaults": {},
       "specs": [
-        { "label": "Processing Engine", "value": "Local PDF-Lib (In-Browser)" },
-        { "label": "File Privacy", "value": "Never sent over the network" },
-        { "label": "Page Reordering", "value": "Instant Up / Down sequence control" }
+        {
+          "label": "Processing Engine",
+          "value": "Local PDF-Lib (In-Browser)"
+        },
+        {
+          "label": "File Privacy",
+          "value": "Never sent over the network"
+        },
+        {
+          "label": "Page Reordering",
+          "value": "Instant Up / Down sequence control"
+        }
       ],
       "faqs": [
         {
@@ -323,9 +404,18 @@
       "subtitle": "Pull exact pages out of bulky statements, manuals, or applications with zero cloud uploads.",
       "defaults": {},
       "specs": [
-        { "label": "Modes", "value": "Custom Range (e.g. 1-3, 5) or All Individual Pages" },
-        { "label": "Output Quality", "value": "Lossless vector/text page extraction" },
-        { "label": "Privacy", "value": "100% Client-Side" }
+        {
+          "label": "Modes",
+          "value": "Custom Range (e.g. 1-3, 5) or All Individual Pages"
+        },
+        {
+          "label": "Output Quality",
+          "value": "Lossless vector/text page extraction"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% Client-Side"
+        }
       ],
       "faqs": [
         {
@@ -353,9 +443,18 @@
         "qualityPreset": "compact-200"
       },
       "specs": [
-        { "label": "Supported Inputs", "value": "JPG, PNG, WebP (Multi-page)" },
-        { "label": "Page Sizes", "value": "A4, US Letter, or Fit to Image" },
-        { "label": "Size Optimization", "value": "Automatic target KB scaling" }
+        {
+          "label": "Supported Inputs",
+          "value": "JPG, PNG, WebP (Multi-page)"
+        },
+        {
+          "label": "Page Sizes",
+          "value": "A4, US Letter, or Fit to Image"
+        },
+        {
+          "label": "Size Optimization",
+          "value": "Automatic target KB scaling"
+        }
       ],
       "faqs": [
         {
@@ -383,9 +482,18 @@
         "qualityPreset": "balanced-500"
       },
       "specs": [
-        { "label": "Recommended Use", "value": "KYC, Invoices, Property & College Docs" },
-        { "label": "Target Output", "value": "Balanced (~500 KB) or High Quality" },
-        { "label": "Privacy", "value": "Zero Server Storage" }
+        {
+          "label": "Recommended Use",
+          "value": "KYC, Invoices, Property & College Docs"
+        },
+        {
+          "label": "Target Output",
+          "value": "Balanced (~500 KB) or High Quality"
+        },
+        {
+          "label": "Privacy",
+          "value": "Zero Server Storage"
+        }
       ],
       "faqs": [
         {
@@ -410,9 +518,18 @@
         "taxRate": 18
       },
       "specs": [
-        { "label": "Tax Modes", "value": "CGST + SGST Split, IGST, or Zero/Export" },
-        { "label": "UPI Integration", "value": "Auto-embeds scannable UPI QR inside PDF" },
-        { "label": "Data Storage", "value": "Browser-only (No account required)" }
+        {
+          "label": "Tax Modes",
+          "value": "CGST + SGST Split, IGST, or Zero/Export"
+        },
+        {
+          "label": "UPI Integration",
+          "value": "Auto-embeds scannable UPI QR inside PDF"
+        },
+        {
+          "label": "Data Storage",
+          "value": "Browser-only (No account required)"
+        }
       ],
       "faqs": [
         {
@@ -441,9 +558,18 @@
         "taxRate": 0
       },
       "specs": [
-        { "label": "Currencies", "value": "USD ($), EUR (€), GBP (£), INR (₹)" },
-        { "label": "Line Items", "value": "Unlimited dynamic rows & automatic totals" },
-        { "label": "Export", "value": "Crisp vector A4 PDF via PDF-Lib" }
+        {
+          "label": "Currencies",
+          "value": "USD ($), EUR (€), GBP (£), INR (₹)"
+        },
+        {
+          "label": "Line Items",
+          "value": "Unlimited dynamic rows & automatic totals"
+        },
+        {
+          "label": "Export",
+          "value": "Crisp vector A4 PDF via PDF-Lib"
+        }
       ],
       "faqs": [
         {
@@ -465,9 +591,18 @@
         "docMode": "hra"
       },
       "specs": [
-        { "label": "PAN Threshold Alert", "value": "Auto-flags if annual rent exceeds ₹1,00,000" },
-        { "label": "Included Fields", "value": "Tenant, Landlord, PAN, Address, Period, Signature line" },
-        { "label": "Output", "value": "Print & HR-submission ready PDF" }
+        {
+          "label": "PAN Threshold Alert",
+          "value": "Auto-flags if annual rent exceeds ₹1,00,000"
+        },
+        {
+          "label": "Included Fields",
+          "value": "Tenant, Landlord, PAN, Address, Period, Signature line"
+        },
+        {
+          "label": "Output",
+          "value": "Print & HR-submission ready PDF"
+        }
       ],
       "faqs": [
         {
@@ -493,9 +628,18 @@
         "docMode": "qr"
       },
       "specs": [
-        { "label": "QR Types", "value": "BHIM / UPI Deep Link & Standard URL/Text" },
-        { "label": "Tracking", "value": "Zero intermediate redirect links — never expires" },
-        { "label": "Download", "value": "High-contrast 512×512 PNG" }
+        {
+          "label": "QR Types",
+          "value": "BHIM / UPI Deep Link & Standard URL/Text"
+        },
+        {
+          "label": "Tracking",
+          "value": "Zero intermediate redirect links — never expires"
+        },
+        {
+          "label": "Download",
+          "value": "High-contrast 512×512 PNG"
+        }
       ],
       "faqs": [
         {
@@ -503,6 +647,47 @@
           "a": "No. Unlike dynamic URL shortener QR generators, the UPI string is encoded directly into the QR pattern so it works permanently."
         }
       ]
+    },
+    {
+      "slug": "compress-image-to-100kb",
+      "category": "Image & Exact-KB",
+      "tool": "image-kb",
+      "badge": "Global Web",
+      "title": "Compress Image to 100 KB Online",
+      "seoTitle": "Compress Image to 100 KB Online Free — Exact KB & Zero Upload",
+      "metaDescription": "Shrink photos and web graphics cleanly under 100 KB directly in your browser. Zero cloud uploads, unlimited free exports.",
+      "subtitle": "Balanced sharpness and speed — ideal for websites, job applications, and KYC documents under 100 KB.",
+      "defaults": {
+        "presetId": "exact-100kb",
+        "maxKb": 100,
+        "minKb": 30,
+        "width": 0,
+        "height": 0,
+        "format": "image/jpeg",
+        "enhanceSig": false,
+        "addStamp": false
+      },
+      "specs": [
+        {
+          "label": "Target File Size",
+          "value": "Under 100 KB (30–100 KB)"
+        },
+        {
+          "label": "Format",
+          "value": "JPEG / JPG or WebP"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% Browser-Side"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does compressing under 100 KB blur text or documents?",
+          "a": "Binary-search quality selection preserves maximum sharpness right up to the 100 KB ceiling before adjusting dimensions."
+        }
+      ],
+      "publishedAt": "2026-12-27"
     }
   ]
 }
