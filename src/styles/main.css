@@ -767,6 +767,8 @@ button {
 }
 
 .dir-badge {
+  display: inline-block;
+  white-space: nowrap;
   background: var(--surface-sunk);
   color: var(--ink-secondary);
   padding: 2px 7px;
