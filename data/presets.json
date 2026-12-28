@@ -688,6 +688,47 @@
         }
       ],
       "publishedAt": "2026-12-27"
+    },
+    {
+      "slug": "ibps-po-clerk-signature-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "Banking Exam",
+      "title": "IBPS & SBI Signature Resizer (140×60 px)",
+      "seoTitle": "IBPS PO / Clerk & SBI Signature Resizer (10–20 KB, 140×60 px)",
+      "metaDescription": "Format your IBPS PO, Clerk, and SBI application signature to exact 140×60 px and 10–20 KB JPEG locally in your browser.",
+      "subtitle": "Pre-configured for Indian banking exam portals (140×60 px, 10–20 KB JPG) with white-paper ink cleanup.",
+      "defaults": {
+        "presetId": "ibps-sig",
+        "maxKb": 20,
+        "minKb": 10,
+        "width": 140,
+        "height": 60,
+        "format": "image/jpeg",
+        "enhanceSig": true,
+        "addStamp": false
+      },
+      "specs": [
+        {
+          "label": "Signature Dimensions",
+          "value": "140 × 60 px"
+        },
+        {
+          "label": "File Size Limit",
+          "value": "10 KB – 20 KB"
+        },
+        {
+          "label": "Format",
+          "value": "JPG / JPEG (Black ink on white paper)"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Is 140×60 px valid for both IBPS and SBI forms?",
+          "a": "Yes, IBPS and SBI recruitment notices traditionally specify 140×60 px within 10–20 KB."
+        }
+      ],
+      "publishedAt": "2026-12-28"
     }
   ]
 }
