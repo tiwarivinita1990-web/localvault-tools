@@ -700,6 +700,8 @@ function renderLayout({
     ${bodyContent}
   </main>
 
+  <section id="customer-feedback-section" class="cpfb-section container" data-repo="localvault-tools" data-project="LocalVault Tools" data-lang="en" data-theme="light"></section>
+
   <footer class="site-footer">
     <div class="container footer-inner">
       <div><strong>${esc(site.brand)}</strong> — Private document, exam-size &amp; freelance utilities processed locally in your browser.</div>
@@ -722,6 +724,7 @@ function renderLayout({
   <script src="${basePath}assets/js/pdf-tools.js"></script>
   <script src="${basePath}assets/js/pdf-extractor.js"></script>
   <script src="${basePath}assets/js/doc-generator.js"></script>
+  <script src="${basePath}assets/js/feedback-widget.js" defer></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
       if (!window.LocalVault) return;
@@ -1038,7 +1041,7 @@ function buildSite() {
 
   // Copy CSS, JS & Vendored Offline Libraries
   copyFile(path.join(ROOT, 'src/styles/main.css'), path.join(DIST, 'assets/main.css'));
-  for (const jsFile of ['core.js', 'image-tool.js', 'pdf-tools.js', 'pdf-extractor.js', 'doc-generator.js']) {
+  for (const jsFile of ['core.js', 'image-tool.js', 'pdf-tools.js', 'pdf-extractor.js', 'doc-generator.js', 'feedback-widget.js']) {
     copyFile(path.join(ROOT, 'src/js', jsFile), path.join(DIST, 'assets/js', jsFile));
   }
   if (fs.existsSync(path.join(ROOT, 'src/vendor'))) {
