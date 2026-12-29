@@ -169,6 +169,15 @@
     });
 
     LV.bindDropzone(dropzone, fileInput, handleFiles);
+    const mergeFolderInput = document.getElementById('merge-folder-input');
+    if (mergeFolderInput) {
+      mergeFolderInput.addEventListener('change', () => {
+        if (mergeFolderInput.files && mergeFolderInput.files.length) {
+          handleFiles(Array.from(mergeFolderInput.files).filter((f) => f.type === 'application/pdf' || /\.pdf$/i.test(f.name)));
+          mergeFolderInput.value = '';
+        }
+      });
+    }
     renderQueue();
   };
 
@@ -528,6 +537,15 @@
     }
 
     LV.bindDropzone(dropzone, fileInput, handleFiles);
+    const i2pFolderInput = document.getElementById('i2p-folder-input');
+    if (i2pFolderInput) {
+      i2pFolderInput.addEventListener('change', () => {
+        if (i2pFolderInput.files && i2pFolderInput.files.length) {
+          handleFiles(Array.from(i2pFolderInput.files).filter((f) => f.type.startsWith('image/')));
+          i2pFolderInput.value = '';
+        }
+      });
+    }
     renderList();
   };
 

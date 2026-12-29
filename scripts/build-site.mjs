@@ -34,6 +34,7 @@ function renderWorkspaceHtml() {
     <button type="button" class="tool-tab-btn" data-tool-tab="pdf-split" id="tab-btn-pdf-split" role="tab" aria-selected="false">Split, Rotate &amp; Watermark PDF</button>
     <button type="button" class="tool-tab-btn" data-tool-tab="img-to-pdf" id="tab-btn-img-to-pdf" role="tab" aria-selected="false">Images to Compact PDF</button>
     <button type="button" class="tool-tab-btn" data-tool-tab="doc-gen" id="tab-btn-doc-gen" role="tab" aria-selected="false">GST Invoice, HRA, QR &amp; Exam Score</button>
+    <button type="button" class="tool-tab-btn" data-tool-tab="pdf-extract" id="tab-btn-pdf-extract" role="tab" aria-selected="false">Read &amp; Extract PDF Data</button>
   </div>
 
   <div class="workspace-shell">
@@ -156,6 +157,10 @@ function renderWorkspaceHtml() {
           <ul id="merge-queue" class="file-list"></ul>
 
           <div class="btn-row">
+            <label class="btn btn-secondary" style="cursor:pointer; margin:0;">
+              Add Folder of PDFs
+              <input id="merge-folder-input" type="file" webkitdirectory multiple hidden aria-label="Select local folder of PDFs">
+            </label>
             <button id="merge-run-btn" type="button" class="btn btn-primary" disabled>Merge PDFs Locally</button>
             <button id="merge-download-btn" type="button" class="btn btn-secondary" disabled>Download Merged PDF</button>
             <button id="merge-clear-btn" type="button" class="btn btn-secondary" disabled>Clear List</button>
@@ -296,6 +301,10 @@ function renderWorkspaceHtml() {
           <ul id="i2p-queue" class="file-list"></ul>
 
           <div class="btn-row">
+            <label class="btn btn-secondary" style="cursor:pointer; margin:0;">
+              Add Folder of Photos
+              <input id="i2p-folder-input" type="file" webkitdirectory multiple hidden aria-label="Select local folder of images">
+            </label>
             <button id="i2p-build-btn" type="button" class="btn btn-primary" disabled>Build PDF Locally</button>
             <button id="i2p-download-btn" type="button" class="btn btn-secondary" disabled>Download PDF</button>
             <button id="i2p-clear-btn" type="button" class="btn btn-secondary" disabled>Clear</button>
@@ -563,6 +572,79 @@ function renderWorkspaceHtml() {
         </div>
       </div>
     </section>
+
+    <!-- TOOL 6: READ & EXTRACT DATA FROM LOCAL PDF -->
+    <section class="tool-panel" data-tool-panel="pdf-extract" id="panel-pdf-extract" aria-labelledby="tab-btn-pdf-extract">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Read &amp; Extract Data from Local PDFs &amp; Folders (Offline)</h2>
+          <p class="panel-desc">Fetch text, INR amounts, PAN/GSTIN/UPI IDs, Salary lines, or Exam marks directly from PDFs stored on your computer with zero server upload.</p>
+        </div>
+      </div>
+
+      <div class="tool-grid">
+        <div>
+          <div id="extract-dropzone" class="dropzone">
+            <input id="extract-file-input" type="file" accept="application/pdf,.pdf" multiple aria-label="Upload local PDF files to read and extract data">
+            <p class="dropzone-title">Drop Salary Slip, Bank Statement, Invoice, or Marksheet PDFs</p>
+            <p class="dropzone-hint">Supports single PDF, batch selection, whole folder, or password-locked PDFs</p>
+          </div>
+
+          <div class="controls-grid">
+            <div class="field">
+              <label for="extract-pdf-password">PDF Password (If Locked)</label>
+              <input id="extract-pdf-password" class="input" type="password" placeholder="Optional password">
+            </div>
+            <div class="field" style="display:flex;align-items:flex-end;">
+              <label class="btn btn-secondary" style="width:100%;justify-content:center;cursor:pointer;margin:0;">
+                Pick Entire Folder of PDFs
+                <input id="extract-folder-input" type="file" webkitdirectory multiple hidden aria-label="Select local folder of PDFs to extract">
+              </label>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:10px;">
+            <label for="extract-text-output">Extracted Text (Page &amp; Column Aligned)</label>
+            <textarea id="extract-text-output" class="input mono" rows="11" readonly placeholder="Extracted PDF text will appear here locally..."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button id="extract-copy-btn" type="button" class="btn btn-primary" disabled>Copy Text</button>
+            <button id="extract-txt-btn" type="button" class="btn btn-secondary" disabled>Download .txt</button>
+            <button id="extract-json-btn" type="button" class="btn btn-secondary" disabled>Download JSON Data</button>
+            <button id="extract-to-invoice-btn" type="button" class="btn btn-secondary" disabled>Send GSTIN / UPI to Invoice</button>
+          </div>
+          <div id="extract-status" class="status-banner" role="status"></div>
+        </div>
+
+        <div class="output-box">
+          <div class="metrics-bar">
+            <div class="metric-cell">
+              <span class="metric-label">Pages</span>
+              <span id="extract-stat-pages" class="metric-value">0</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">Words</span>
+              <span id="extract-stat-words" class="metric-value">0</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">₹ Figures</span>
+              <span id="extract-stat-amounts" class="metric-value">0</span>
+            </div>
+            <div class="metric-cell">
+              <span class="metric-label">PAN / GSTIN</span>
+              <span id="extract-stat-ids" class="metric-value">0</span>
+            </div>
+          </div>
+
+          <div id="extract-entities-box" style="font-size:13.5px;line-height:1.55;">
+            <div class="empty-state">
+              Pick a local PDF (or folder) to automatically extract PAN, GSTIN, UPI IDs, dates, ₹ amounts, and Salary/Invoice lines inside browser RAM.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>`;
 }
 
@@ -632,12 +714,13 @@ function renderLayout({
     </div>
   </footer>
 
-  <script>window.__PAGE_CONFIG__ = ${JSON.stringify(pageConfig || {})};</script>
+  <script>window.__PAGE_CONFIG__ = ${JSON.stringify(pageConfig || {})}; window.__LV_BASE__ = ${JSON.stringify(basePath)};</script>
   <script src="${basePath}assets/vendor/pdf-lib.min.js"></script>
   <script src="${basePath}assets/vendor/qrcode.js"></script>
   <script src="${basePath}assets/js/core.js"></script>
   <script src="${basePath}assets/js/image-tool.js"></script>
   <script src="${basePath}assets/js/pdf-tools.js"></script>
+  <script src="${basePath}assets/js/pdf-extractor.js"></script>
   <script src="${basePath}assets/js/doc-generator.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -648,6 +731,7 @@ function renderLayout({
       window.LocalVault.initPdfSplit();
       window.LocalVault.initImgToPdf();
       window.LocalVault.initDocGenerator();
+      window.LocalVault.initPdfExtractor();
     });
   </script>
 </body>
@@ -954,8 +1038,11 @@ function buildSite() {
 
   // Copy CSS, JS & Vendored Offline Libraries
   copyFile(path.join(ROOT, 'src/styles/main.css'), path.join(DIST, 'assets/main.css'));
-  for (const jsFile of ['core.js', 'image-tool.js', 'pdf-tools.js', 'doc-generator.js']) {
+  for (const jsFile of ['core.js', 'image-tool.js', 'pdf-tools.js', 'pdf-extractor.js', 'doc-generator.js']) {
     copyFile(path.join(ROOT, 'src/js', jsFile), path.join(DIST, 'assets/js', jsFile));
+  }
+  if (fs.existsSync(path.join(ROOT, 'src/vendor'))) {
+    fs.cpSync(path.join(ROOT, 'src/vendor'), path.join(DIST, 'assets/vendor'), { recursive: true });
   }
   copyFile(
     path.join(ROOT, 'node_modules/pdf-lib/dist/pdf-lib.min.js'),

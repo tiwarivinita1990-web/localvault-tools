@@ -1184,6 +1184,64 @@
           "a": "No. Everything runs inside your browser using local RAM with zero server upload."
         }
       ]
+    },
+    {
+      "slug": "extract-salary-slip-bank-pdf-data-offline",
+      "category": "Private PDF Suite",
+      "tool": "pdf-extract",
+      "badge": "PDF Data Extractor",
+      "title": "Extract Text, PAN & Salary Data from PDF Offline",
+      "seoTitle": "Extract Salary Slip, Bank Statement & Invoice Data from PDF Offline (Zero Upload)",
+      "metaDescription": "Read and extract aligned text, ₹ amounts, PAN, GSTIN, UPI IDs, and dates from local Salary Slip or Bank Statement PDFs without server upload.",
+      "subtitle": "Fetch readable lines, INR amounts, PAN, GSTIN, and salary metrics straight from PDFs on your computer.",
+      "defaults": {},
+      "specs": [
+        {
+          "label": "Supported PDFs",
+          "value": "Salary Slips, Bank Statements, Invoices & Locked PDFs"
+        },
+        {
+          "label": "Exports",
+          "value": "Copy Text, Download .txt & Structured .json"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% Browser-Side pdf.js Engine"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can it open password-protected salary or bank PDFs?",
+          "a": "Yes, enter the PDF password in the optional lock field and re-pick the file locally."
+        }
+      ]
+    },
+    {
+      "slug": "extract-marksheet-certificate-pdf-text",
+      "category": "Exam & ID Presets",
+      "tool": "pdf-extract",
+      "badge": "Student PDF Tool",
+      "title": "Extract Text & Marks Data from Marksheet PDF",
+      "seoTitle": "Copy & Extract Text from Exam Marksheets & Result PDFs Offline",
+      "metaDescription": "Select a marksheet PDF or entire folder of result PDFs from your computer to extract marks, CGPA, and text cleanly offline.",
+      "subtitle": "Extract clean text and numbers from marksheets, admit cards, or result folders privately in browser RAM.",
+      "defaults": {},
+      "specs": [
+        {
+          "label": "Input Modes",
+          "value": "Single PDF, Multi-PDF & Entire Folder"
+        },
+        {
+          "label": "Output",
+          "value": "Plain Text (.txt) + Entities (.json)"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I extract multiple PDFs inside one folder at once?",
+          "a": "Yes, click Pick Entire Folder of PDFs to process every PDF locally in one batch."
+        }
+      ]
     }
   ]
 }

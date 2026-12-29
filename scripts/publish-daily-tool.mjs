@@ -18,7 +18,7 @@ function validatePreset(item) {
       throw new Error(`Backlog item missing required string field "${key}"`);
     }
   }
-  const validTools = new Set(['image-kb', 'pdf-merge', 'pdf-split', 'img-to-pdf', 'doc-gen']);
+  const validTools = new Set(['image-kb', 'pdf-merge', 'pdf-split', 'img-to-pdf', 'doc-gen', 'pdf-extract']);
   if (!validTools.has(item.tool)) {
     throw new Error(`Invalid tool engine "${item.tool}" for slug "${item.slug}"`);
   }
