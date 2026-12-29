@@ -1,6 +1,12 @@
 window.LocalVault = window.LocalVault || {};
 
 (function (LV) {
+  const SCRIPT_DIR =
+    typeof document !== 'undefined' && document.currentScript && document.currentScript.src
+      ? new URL('.', document.currentScript.src).href
+      : new URL('./assets/js/', window.location.href).href;
+  const VENDOR_DIR = new URL('../vendor/', SCRIPT_DIR).href;
+
   function esc(str) {
     return String(str || '')
       .replace(/&/g, '&amp;')
@@ -67,10 +73,9 @@ window.LocalVault = window.LocalVault || {};
   let cachedPdfjs = null;
   async function getPdfJs() {
     if (cachedPdfjs) return cachedPdfjs;
-    const base = String(window.__LV_BASE__ || './');
-    const mod = await import(`${base}assets/vendor/pdf.min.mjs`);
+    const mod = await import(`${VENDOR_DIR}pdf.min.mjs`);
     if (mod.GlobalWorkerOptions) {
-      mod.GlobalWorkerOptions.workerSrc = `${base}assets/vendor/pdf.worker.min.mjs`;
+      mod.GlobalWorkerOptions.workerSrc = `${VENDOR_DIR}pdf.worker.min.mjs`;
     }
     cachedPdfjs = mod;
     return mod;
@@ -111,7 +116,6 @@ window.LocalVault = window.LocalVault || {};
       LV.setStatus(statusEl, 'warn', `Extracting text & data locally from ${pdfs.length} PDF file(s)...`);
       try {
         const pdfjs = await getPdfJs();
-        const base = String(window.__LV_BASE__ || './');
         const password = (pwdInput?.value || '').trim();
         const combinedChunks = [];
         const fileSummaries = [];
@@ -122,7 +126,7 @@ window.LocalVault = window.LocalVault || {};
           const task = pdfjs.getDocument({
             data: new Uint8Array(buf),
             password: password || undefined,
-            standardFontDataUrl: `${base}assets/vendor/standard_fonts/`,
+            standardFontDataUrl: `${VENDOR_DIR}standard_fonts/`,
           });
           const pdf = await task.promise;
           totalPages += pdf.numPages;
