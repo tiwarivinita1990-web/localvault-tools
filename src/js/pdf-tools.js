@@ -181,6 +181,8 @@
     if (!dropzone || !fileInput) return;
 
     const rangeInput = document.getElementById('split-range');
+    const rotateSelect = document.getElementById('split-rotate');
+    const watermarkInput = document.getElementById('split-watermark');
     const extractBtn = document.getElementById('split-extract-btn');
     const burstBtn = document.getElementById('split-burst-btn');
     const pagesStat = document.getElementById('split-stat-pages');
@@ -222,7 +224,7 @@
         }
         extractBtn.disabled = false;
         burstBtn.disabled = false;
-        LV.setStatus(statusEl, 'ok', `Loaded "${file.name}" (${totalPages} pages). Ready to extract or split.`);
+        LV.setStatus(statusEl, 'ok', `Loaded "${file.name}" (${totalPages} pages). Ready to extract, rotate, or watermark.`);
       } catch (err) {
         LV.setStatus(statusEl, 'error', 'Could not read PDF: ' + err.message);
       }
@@ -235,17 +237,40 @@
 
       try {
         const indices = parsePageRanges(rangeInput.value, totalPages);
+        const rotDeg = rotateSelect ? (parseInt(rotateSelect.value, 10) || 0) : 0;
+        const wmText = watermarkInput ? watermarkInput.value.trim() : '';
+
         const src = await window.PDFLib.PDFDocument.load(sourceDocBytes, { ignoreEncryption: true });
         const out = await window.PDFLib.PDFDocument.create();
         const copied = await out.copyPages(src, indices);
-        copied.forEach((p) => out.addPage(p));
+        const wmFont = wmText ? await out.embedFont(window.PDFLib.StandardFonts.HelveticaBold) : null;
+
+        copied.forEach((p) => {
+          if (rotDeg !== 0 && window.PDFLib.degrees) {
+            const cur = p.getRotation().angle || 0;
+            p.setRotation(window.PDFLib.degrees((cur + rotDeg) % 360));
+          }
+          if (wmText && wmFont && window.PDFLib.rgb && window.PDFLib.degrees) {
+            const { width, height } = p.getSize();
+            p.drawText(wmText.slice(0, 48), {
+              x: Math.max(36, width * 0.14),
+              y: height * 0.42,
+              size: 26,
+              font: wmFont,
+              color: window.PDFLib.rgb(0.6, 0.1, 0.1),
+              opacity: 0.24,
+              rotate: window.PDFLib.degrees(32)
+            });
+          }
+          out.addPage(p);
+        });
         const outBytes = await out.save();
         const blob = new Blob([outBytes], { type: 'application/pdf' });
 
         resultsList.innerHTML = '';
-        addSplitDownloadRow(resultsList, `${sourceName}-pages.pdf`, indices.length, blob);
-        LV.downloadBlob(blob, `${sourceName}-extracted.pdf`);
-        LV.setStatus(statusEl, 'ok', `Extracted ${indices.length} page${indices.length > 1 ? 's' : ''} (${LV.formatBytes(blob.size)}).`);
+        addSplitDownloadRow(resultsList, `${sourceName}-processed.pdf`, indices.length, blob);
+        LV.downloadBlob(blob, `${sourceName}-processed.pdf`);
+        LV.setStatus(statusEl, 'ok', `Processed ${indices.length} page${indices.length > 1 ? 's' : ''}${rotDeg ? ` • Rotated ${rotDeg}°` : ''}${wmText ? ' • Watermarked' : ''} (${LV.formatBytes(blob.size)}).`);
       } catch (err) {
         LV.setStatus(statusEl, 'error', err.message);
       } finally {

@@ -67,6 +67,7 @@
     const invoiceSub = document.getElementById('doc-sub-invoice');
     const hraSub = document.getElementById('doc-sub-hra');
     const qrSub = document.getElementById('doc-sub-qr');
+    const examSub = document.getElementById('doc-sub-exam');
 
     // Invoice controls
     const invCurrency = document.getElementById('inv-currency');
@@ -114,9 +115,10 @@
 
     function switchDocMode(mode) {
       modeButtons.forEach((b) => b.classList.toggle('is-active', b.getAttribute('data-doc-mode') === mode));
-      invoiceSub.style.display = mode === 'invoice' ? 'grid' : 'none';
-      hraSub.style.display = mode === 'hra' ? 'grid' : 'none';
-      qrSub.style.display = mode === 'qr' ? 'grid' : 'none';
+      if (invoiceSub) invoiceSub.style.display = mode === 'invoice' ? 'grid' : 'none';
+      if (hraSub) hraSub.style.display = mode === 'hra' ? 'grid' : 'none';
+      if (qrSub) qrSub.style.display = mode === 'qr' ? 'grid' : 'none';
+      if (examSub) examSub.style.display = mode === 'exam' ? 'grid' : 'none';
     }
 
     modeButtons.forEach((btn) => {
@@ -466,6 +468,175 @@
         if (blob) LV.downloadBlob(blob, qrType.value === 'upi' ? 'upi-payment-qr.png' : 'qr-code.png');
       }, 'image/png');
     });
+
+    /* ----- EXAM NEGATIVE-MARKING & CUTOFF SCORE LOGIC ----- */
+    const EXAM_PRESETS = {
+      upsc: { label: 'UPSC CSE Prelims (GS-I)', totalQ: 100, pos: 2.0, neg: 0.6667, cutoff: 95 },
+      jee: { label: 'NTA JEE Main (B.E./B.Tech)', totalQ: 75, pos: 4.0, neg: 1.0, cutoff: 93 },
+      neet: { label: 'NTA NEET UG (Medical)', totalQ: 180, pos: 4.0, neg: 1.0, cutoff: 640 },
+      'ssc-cgl': { label: 'SSC CGL Tier-I', totalQ: 100, pos: 2.0, neg: 0.5, cutoff: 145 },
+      'ibps-po': { label: 'IBPS / SBI PO Prelims', totalQ: 100, pos: 1.0, neg: 0.25, cutoff: 58 },
+      gate: { label: 'GATE 100-Mark (1M/2M Mix)', totalQ: 65, pos: 1.5385, neg: 0.5128, cutoff: 35 }
+    };
+
+    const examPreset = document.getElementById('exam-preset');
+    const examName = document.getElementById('exam-name');
+    const examTotalQ = document.getElementById('exam-total-q');
+    const examCorrect = document.getElementById('exam-correct');
+    const examWrong = document.getElementById('exam-wrong');
+    const examPos = document.getElementById('exam-pos');
+    const examNeg = document.getElementById('exam-neg');
+    const examCutoff = document.getElementById('exam-cutoff');
+    const examPreview = document.getElementById('exam-preview');
+    const examDownloadBtn = document.getElementById('exam-download-btn');
+
+    function applyExamPreset(key) {
+      const p = EXAM_PRESETS[key];
+      if (!p || !examTotalQ) return;
+      examName.value = p.label;
+      examTotalQ.value = String(p.totalQ);
+      examPos.value = String(p.pos);
+      examNeg.value = String(p.neg);
+      examCutoff.value = String(p.cutoff);
+      const sampleCorrect = Math.max(1, Math.round(p.totalQ * 0.62));
+      const sampleWrong = Math.max(0, Math.min(p.totalQ - sampleCorrect, Math.round(p.totalQ * 0.16)));
+      examCorrect.value = String(sampleCorrect);
+      examWrong.value = String(sampleWrong);
+    }
+
+    function computeExamStats() {
+      const totalQ = Math.max(1, parseInt(examTotalQ?.value, 10) || 100);
+      const correct = Math.max(0, Math.min(totalQ, parseInt(examCorrect?.value, 10) || 0));
+      const wrong = Math.max(0, Math.min(totalQ - correct, parseInt(examWrong?.value, 10) || 0));
+      const unattempted = Math.max(0, totalQ - correct - wrong);
+      const posMark = Math.max(0, parseFloat(examPos?.value) || 0);
+      const negMark = Math.max(0, parseFloat(examNeg?.value) || 0);
+      const cutoff = parseFloat(examCutoff?.value) || 0;
+
+      const grossMarks = correct * posMark;
+      const penaltyMarks = wrong * negMark;
+      const netScore = grossMarks - penaltyMarks;
+      const maxMarks = totalQ * posMark;
+      const pct = maxMarks > 0 ? (netScore / maxMarks) * 100 : 0;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? (correct / attempted) * 100 : 0;
+      const cutoffDiff = netScore - cutoff;
+      const qualified = netScore >= cutoff;
+
+      return {
+        title: (examName?.value || 'Competitive Exam Mock').trim(),
+        totalQ,
+        correct,
+        wrong,
+        unattempted,
+        attempted,
+        posMark,
+        negMark,
+        grossMarks,
+        penaltyMarks,
+        netScore,
+        maxMarks,
+        pct,
+        accuracy,
+        cutoff,
+        cutoffDiff,
+        qualified
+      };
+    }
+
+    function renderExamPreview() {
+      if (!examPreview) return;
+      const s = computeExamStats();
+      const statusColor = s.qualified ? '#0F766E' : '#B91C1C';
+      const statusLabel = s.qualified ? `ABOVE CUTOFF (+${s.cutoffDiff.toFixed(2)})` : `BELOW CUTOFF (${s.cutoffDiff.toFixed(2)})`;
+      examPreview.innerHTML = `
+        <div class="paper-head">
+          <div>
+            <h3 class="paper-title">${esc(s.title)}</h3>
+            <div style="font-size:11.5px;color:#525866;">Marking Scheme: +${s.posMark.toFixed(2)} correct / -${s.negMark.toFixed(2)} wrong</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;font-size:12px;color:${statusColor};">${statusLabel}</div>
+            <div class="mono" style="font-size:18px;font-weight:800;">${s.netScore.toFixed(2)} / ${s.maxMarks.toFixed(0)}</div>
+          </div>
+        </div>
+        <table class="paper-table">
+          <thead>
+            <tr><th>Metric</th><th class="num">Count / Value</th><th class="num">Score Impact</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Correct Answers</td><td class="num">${s.correct} Q</td><td class="num">+${s.grossMarks.toFixed(2)}</td></tr>
+            <tr><td>Wrong Answers (Negative)</td><td class="num">${s.wrong} Q</td><td class="num">-${s.penaltyMarks.toFixed(2)}</td></tr>
+            <tr><td>Unattempted Questions</td><td class="num">${s.unattempted} Q</td><td class="num">0.00</td></tr>
+            <tr><td>Attempt Accuracy</td><td class="num">${s.accuracy.toFixed(1)}%</td><td class="num">${s.attempted}/${s.totalQ} Attempted</td></tr>
+            <tr><td>Target Cutoff vs Score</td><td class="num">${s.cutoff.toFixed(2)}</td><td class="num">${s.pct.toFixed(1)}% of Max</td></tr>
+            <tr class="paper-total"><td colspan="2">Net Final Score</td><td class="num">${s.netScore.toFixed(2)}</td></tr>
+          </tbody>
+        </table>
+      `;
+    }
+
+    if (examPreset) {
+      examPreset.addEventListener('change', () => {
+        if (examPreset.value !== 'custom') applyExamPreset(examPreset.value);
+        renderExamPreview();
+      });
+      [examName, examTotalQ, examCorrect, examWrong, examPos, examNeg, examCutoff].forEach((el) => {
+        if (el) el.addEventListener('input', () => {
+          if (el !== examName) examPreset.value = 'custom';
+          renderExamPreview();
+        });
+      });
+    }
+
+    if (examDownloadBtn) {
+      examDownloadBtn.addEventListener('click', async () => {
+        const s = computeExamStats();
+        const pdfDoc = await window.PDFLib.PDFDocument.create();
+        const page = pdfDoc.addPage([595.28, 841.89]);
+        const font = await pdfDoc.embedFont(window.PDFLib.StandardFonts.Helvetica);
+        const bold = await pdfDoc.embedFont(window.PDFLib.StandardFonts.HelveticaBold);
+
+        let y = 780;
+        page.drawText('LOCALVAULT EXAM SCORECARD', { x: 54, y, size: 17, font: bold });
+        y -= 24;
+        page.drawText(`Exam: ${s.title.replace(/[^\x20-\x7E]/g, ' ')}`, { x: 54, y, size: 12, font: bold });
+        y -= 18;
+        page.drawText(`Scheme: +${s.posMark.toFixed(2)} per correct, -${s.negMark.toFixed(2)} per wrong | Total Q: ${s.totalQ}`, { x: 54, y, size: 10, font });
+        y -= 18;
+        page.drawLine({ start: { x: 54, y }, end: { x: 541, y }, thickness: 1 });
+        y -= 28;
+
+        const rows = [
+          ['Correct Answers', `${s.correct} Q (+${s.grossMarks.toFixed(2)})`],
+          ['Wrong Answers (Penalty)', `${s.wrong} Q (-${s.penaltyMarks.toFixed(2)})`],
+          ['Unattempted Questions', `${s.unattempted} Q`],
+          ['Attempted / Accuracy', `${s.attempted} / ${s.totalQ} (${s.accuracy.toFixed(1)}%)`],
+          ['Percentage of Max Marks', `${s.pct.toFixed(2)}% (Max ${s.maxMarks.toFixed(0)})`],
+          ['Target Cutoff Marks', `${s.cutoff.toFixed(2)} (${s.qualified ? 'QUALIFIED' : 'BELOW CUTOFF'} by ${Math.abs(s.cutoffDiff).toFixed(2)})`],
+          ['NET FINAL SCORE', `${s.netScore.toFixed(2)} / ${s.maxMarks.toFixed(0)}`]
+        ];
+
+        for (let i = 0; i < rows.length; i += 1) {
+          const [k, v] = rows[i];
+          const f = i === rows.length - 1 ? bold : font;
+          page.drawText(k, { x: 54, y, size: i === rows.length - 1 ? 12 : 11, font: f });
+          page.drawText(v, { x: 300, y, size: i === rows.length - 1 ? 12 : 11, font: f });
+          y -= 24;
+        }
+
+        page.drawText('Generated 100% locally in your browser via LocalVault Tools.', { x: 54, y: 72, size: 9, font });
+        const bytes = await pdfDoc.save();
+        LV.downloadBlob(new Blob([bytes], { type: 'application/pdf' }), 'exam-scorecard-summary.pdf');
+      });
+    }
+
+    const preExamCfg = window.__PAGE_CONFIG__ || {};
+    if (preExamCfg.tool === 'doc-gen' && preExamCfg.defaults && preExamCfg.defaults.examPreset && examPreset) {
+      examPreset.value = preExamCfg.defaults.examPreset;
+      applyExamPreset(preExamCfg.defaults.examPreset);
+    }
+    renderExamPreview();
 
     // Apply page config defaults
     const cfg = window.__PAGE_CONFIG__ || {};

@@ -1047,6 +1047,143 @@
           "a": "Yes, type your full name and date into the Applicant Name and Date Text boxes."
         }
       ]
+    },
+    {
+      "slug": "upsc-prelims-negative-marking-score-calculator",
+      "category": "Exam & ID Presets",
+      "tool": "doc-gen",
+      "badge": "UPSC CSE +2/-0.67",
+      "title": "UPSC Prelims Negative-Marking Score Calculator",
+      "seoTitle": "UPSC CSE Prelims GS Score & Negative Marking Calculator (+2 / -0.66) + PDF Scorecard",
+      "metaDescription": "Calculate UPSC CSE Prelims GS-1 score with 1/3rd negative marking, accuracy %, and cutoff comparison. Download clean PDF scorecard 100% offline.",
+      "subtitle": "Check GS-1 marks with +2 / -0.667 negative marking, attempt accuracy %, and expected cutoff gap privately.",
+      "defaults": {
+        "docMode": "exam",
+        "examPreset": "upsc"
+      },
+      "specs": [
+        {
+          "label": "Exam Pattern",
+          "value": "100 Questions | +2.00 / -0.67"
+        },
+        {
+          "label": "Export Format",
+          "value": "Instant Offline PDF Scorecard"
+        },
+        {
+          "label": "Privacy",
+          "value": "100% Local Browser Calculation"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "How is UPSC Prelims 1/3rd negative marking calculated?",
+          "a": "Each correct answer awards +2 marks and every wrong answer deducts 0.6667 (2/3) marks. Unattempted questions carry zero penalty."
+        },
+        {
+          "q": "Can I adjust expected cutoff for General/OBC/SC/EWS?",
+          "a": "Yes, enter any Expected Cutoff mark and the scorecard automatically computes your qualification margin."
+        }
+      ]
+    },
+    {
+      "slug": "jee-neet-score-accuracy-calculator",
+      "category": "Exam & ID Presets",
+      "tool": "doc-gen",
+      "badge": "NTA +4/-1",
+      "title": "JEE Main & NEET UG Score & Accuracy Calculator",
+      "seoTitle": "NTA JEE Main & NEET UG (+4/-1) Score Calculator & Mock PDF Scorecard",
+      "metaDescription": "Instant NTA JEE Main (300 marks) and NEET UG (720 marks) negative-marking calculator with accuracy % and PDF scorecard download.",
+      "subtitle": "Calculate NTA +4 / -1 net score, penalty loss, and target cutoff difference for JEE & NEET mocks offline.",
+      "defaults": {
+        "docMode": "exam",
+        "examPreset": "neet"
+      },
+      "specs": [
+        {
+          "label": "Exam Schemes",
+          "value": "NEET (180Q / 720M) & JEE (75Q / 300M)"
+        },
+        {
+          "label": "Negative Marking",
+          "value": "+4 Correct / -1 Wrong"
+        },
+        {
+          "label": "Output",
+          "value": "PDF Scorecard Summary"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Does it switch between JEE Main and NEET UG?",
+          "a": "Yes, choose NTA JEE Main or NTA NEET UG from the Competitive Exam Preset dropdown."
+        }
+      ]
+    },
+    {
+      "slug": "ssc-ibps-exam-score-cutoff-calculator",
+      "category": "Exam & ID Presets",
+      "tool": "doc-gen",
+      "badge": "SSC / Banking",
+      "title": "SSC CGL & IBPS PO Negative-Marking Calculator",
+      "seoTitle": "SSC CGL (+2/-0.5) & IBPS PO (+1/-0.25) Cutoff & Accuracy Calculator",
+      "metaDescription": "Compute normalized raw score, accuracy percentage, and negative penalty for SSC CGL, CHSL, and IBPS/SBI banking exams locally.",
+      "subtitle": "Compare mock scores against sectional or overall cutoffs with +2/-0.5 and +1/-0.25 presets.",
+      "defaults": {
+        "docMode": "exam",
+        "examPreset": "ssc-cgl"
+      },
+      "specs": [
+        {
+          "label": "SSC CGL Tier-1",
+          "value": "100Q | +2.00 / -0.50"
+        },
+        {
+          "label": "IBPS / SBI PO",
+          "value": "100Q | +1.00 / -0.25"
+        },
+        {
+          "label": "Export",
+          "value": "Offline PDF Scorecard"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I use custom fractional negative marking for RRB or state PSC?",
+          "a": "Yes, select Custom Marking Scheme or edit Marks per Correct and Negative per Wrong directly."
+        }
+      ]
+    },
+    {
+      "slug": "exam-self-attested-watermark-pdf-tool",
+      "category": "Private PDF Suite",
+      "tool": "pdf-split",
+      "badge": "PDF Rotate + Stamp",
+      "title": "Rotate & Self-Attested Watermark PDF Tool",
+      "seoTitle": "Rotate PDF Pages & Add Diagonal Watermark (SELF-ATTESTED / CONFIDENTIAL) Offline",
+      "metaDescription": "Rotate sideways scanned marksheets by 90/180/270 degrees and stamp diagonal text watermarks locally with zero server upload.",
+      "subtitle": "Fix upside-down certificate scans and apply diagonal SELF-ATTESTED or date watermarks completely offline.",
+      "defaults": {},
+      "specs": [
+        {
+          "label": "Rotation Angles",
+          "value": "90 deg / 180 deg / 270 deg Clockwise"
+        },
+        {
+          "label": "Watermark",
+          "value": "Diagonal 32-deg Red Translucent Stamp"
+        },
+        {
+          "label": "Security",
+          "value": "100% Client-Side PDF-Lib Processing"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Are my Aadhaar, PAN, or marksheet PDFs uploaded to a server?",
+          "a": "No. Everything runs inside your browser using local RAM with zero server upload."
+        }
+      ]
     }
   ]
 }

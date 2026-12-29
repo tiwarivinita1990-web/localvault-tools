@@ -31,9 +31,9 @@ function renderWorkspaceHtml() {
   <div class="tool-tabs" role="tablist" aria-label="LocalVault Tool Switcher">
     <button type="button" class="tool-tab-btn is-active" data-tool-tab="image-kb" id="tab-btn-image-kb" role="tab" aria-selected="true">Exact-KB Image &amp; Exam Resizer</button>
     <button type="button" class="tool-tab-btn" data-tool-tab="pdf-merge" id="tab-btn-pdf-merge" role="tab" aria-selected="false">Merge PDF</button>
-    <button type="button" class="tool-tab-btn" data-tool-tab="pdf-split" id="tab-btn-pdf-split" role="tab" aria-selected="false">Split / Extract PDF</button>
+    <button type="button" class="tool-tab-btn" data-tool-tab="pdf-split" id="tab-btn-pdf-split" role="tab" aria-selected="false">Split, Rotate &amp; Watermark PDF</button>
     <button type="button" class="tool-tab-btn" data-tool-tab="img-to-pdf" id="tab-btn-img-to-pdf" role="tab" aria-selected="false">Images to Compact PDF</button>
-    <button type="button" class="tool-tab-btn" data-tool-tab="doc-gen" id="tab-btn-doc-gen" role="tab" aria-selected="false">GST Invoice, HRA &amp; QR</button>
+    <button type="button" class="tool-tab-btn" data-tool-tab="doc-gen" id="tab-btn-doc-gen" role="tab" aria-selected="false">GST Invoice, HRA, QR &amp; Exam Score</button>
   </div>
 
   <div class="workspace-shell">
@@ -204,8 +204,21 @@ function renderWorkspaceHtml() {
 
           <div class="controls-grid">
             <div class="field full">
-              <label for="split-range">Pages to Extract (e.g. 1-3, 5)</label>
+              <label for="split-range">Pages to Extract (e.g. 1-3, 5 &mdash; leave blank for all pages)</label>
               <input id="split-range" class="input mono" type="text" placeholder="1-2, 4">
+            </div>
+            <div class="field">
+              <label for="split-rotate">Rotate Pages (Clockwise)</label>
+              <select id="split-rotate" class="select">
+                <option value="0" selected>0&deg; (Keep original)</option>
+                <option value="90">90&deg; Right</option>
+                <option value="180">180&deg; Flip</option>
+                <option value="270">270&deg; Left</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="split-watermark">Diagonal Watermark Text (Optional)</label>
+              <input id="split-watermark" class="input" type="text" maxlength="48" placeholder="e.g. SELF-ATTESTED / CONFIDENTIAL">
             </div>
           </div>
 
@@ -318,12 +331,13 @@ function renderWorkspaceHtml() {
         <div class="panel-header">
           <div>
             <h2 class="panel-title">Business &amp; Tax Document Studio</h2>
-            <p class="panel-desc">Instant GST/Global Invoices (with scannable UPI QR inside PDF), HRA Rent Receipts, and static UPI/Link QR PNGs.</p>
+            <p class="panel-desc">Instant GST/Global Invoices (with scannable UPI QR inside PDF), HRA Rent Receipts, static UPI/Link QR PNGs, and Exam Negative-Marking Scorecards.</p>
           </div>
           <div class="preset-pills" style="margin-bottom:0;">
             <button type="button" class="preset-chip is-active" data-doc-mode="invoice" id="doc-mode-invoice">GST / Global Invoice</button>
             <button type="button" class="preset-chip" data-doc-mode="hra" id="doc-mode-hra">HRA Rent Receipt</button>
             <button type="button" class="preset-chip" data-doc-mode="qr" id="doc-mode-qr">UPI / Link QR</button>
+            <button type="button" class="preset-chip" data-doc-mode="exam" id="doc-mode-exam">Exam Marks Calc</button>
           </div>
         </div>
 
@@ -488,6 +502,62 @@ function renderWorkspaceHtml() {
             <div class="preview-frame" style="flex-direction:column;gap:10px;">
               <canvas id="qr-preview-canvas" width="240" height="240"></canvas>
               <div id="qr-preview-caption" class="mono" style="font-size:12px;color:var(--ink-secondary);text-align:center;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUBMODE D: EXAM SCORE & NEGATIVE MARKING -->
+        <div id="doc-sub-exam" class="tool-grid" style="display:none;">
+          <div>
+            <div class="controls-grid">
+              <div class="field">
+                <label for="exam-preset">Competitive Exam Preset</label>
+                <select id="exam-preset" class="select">
+                  <option value="upsc" selected>UPSC CSE Prelims (+2 / -0.67)</option>
+                  <option value="jee">NTA JEE Main (+4 / -1)</option>
+                  <option value="neet">NTA NEET UG (+4 / -1)</option>
+                  <option value="ssc-cgl">SSC CGL Tier-I (+2 / -0.5)</option>
+                  <option value="ibps-po">IBPS / SBI PO Prelims (+1 / -0.25)</option>
+                  <option value="gate">GATE 100-Mark (+1.54 / -0.51)</option>
+                  <option value="custom">Custom Marking Scheme</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exam-name">Exam / Mock Test Label</label>
+                <input id="exam-name" class="input" type="text" value="UPSC CSE Prelims (GS-I)">
+              </div>
+              <div class="field">
+                <label for="exam-total-q">Total Questions</label>
+                <input id="exam-total-q" class="input mono" type="number" min="1" value="100">
+              </div>
+              <div class="field">
+                <label for="exam-correct">Correct Answers</label>
+                <input id="exam-correct" class="input mono" type="number" min="0" value="62">
+              </div>
+              <div class="field">
+                <label for="exam-wrong">Wrong Answers</label>
+                <input id="exam-wrong" class="input mono" type="number" min="0" value="16">
+              </div>
+              <div class="field">
+                <label for="exam-pos">Marks per Correct (+)</label>
+                <input id="exam-pos" class="input mono" type="number" min="0" step="0.01" value="2">
+              </div>
+              <div class="field">
+                <label for="exam-neg">Negative per Wrong (-)</label>
+                <input id="exam-neg" class="input mono" type="number" min="0" step="0.01" value="0.67">
+              </div>
+              <div class="field">
+                <label for="exam-cutoff">Expected Cutoff Marks</label>
+                <input id="exam-cutoff" class="input mono" type="number" step="0.5" value="95">
+              </div>
+            </div>
+            <div class="btn-row">
+              <button id="exam-download-btn" type="button" class="btn btn-primary">Download Exam Scorecard PDF</button>
+            </div>
+          </div>
+          <div>
+            <div class="preview-frame" style="align-items:stretch;padding:18px;">
+              <div id="exam-preview" class="paper-sheet" style="width:100%;"></div>
             </div>
           </div>
         </div>
