@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "slug": "schengen-uk-visa-photo-35x45mm",
-      "category": "Exam & ID Presets",
-      "tool": "image-kb",
-      "badge": "Global Travel",
-      "title": "Schengen & UK Visa Photo Resizer (35×45 mm)",
-      "seoTitle": "Schengen, UK & Europe Visa Photo Resizer (35×45 mm, 413×531 px)",
-      "metaDescription": "Crop and resize digital visa photos to exact 35×45 mm (413×531 px at 300 DPI) under 200 KB privately inside your browser.",
-      "subtitle": "Center-crops portraits cleanly to 35×45 mm (413×531 px) standard for UK, Schengen, Australia, and Singapore applications.",
-      "defaults": {
-        "presetId": "schengen-35x45",
-        "maxKb": 190,
-        "minKb": 30,
-        "width": 413,
-        "height": 531,
-        "format": "image/jpeg",
-        "enhanceSig": false,
-        "addStamp": false
-      },
-      "specs": [
-        {
-          "label": "Print Ratio",
-          "value": "35 × 45 mm (413 × 531 px @ 300 DPI)"
-        },
-        {
-          "label": "File Size",
-          "value": "30 KB – 190 KB JPEG"
-        },
-        {
-          "label": "Privacy",
-          "value": "Zero Server Storage"
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Why 413 × 531 pixels?",
-          "a": "At 300 DPI print density, 35 mm × 45 mm equals exactly 413 × 531 pixels."
-        }
-      ]
-    },
-    {
       "slug": "shopify-product-image-webp",
       "category": "Image & Exact-KB",
       "tool": "image-kb",
