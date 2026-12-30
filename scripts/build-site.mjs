@@ -691,7 +691,7 @@ function renderLayout({
         <a class="nav-link ${activeNav === 'image' ? 'is-active' : ''}" href="${basePath}tools/compress-image-to-20kb/index.html">Image KB</a>
         <a class="nav-link ${activeNav === 'pdf' ? 'is-active' : ''}" href="${basePath}tools/merge-pdf-offline/index.html">PDF Suite</a>
         <a class="nav-link ${activeNav === 'invoice' ? 'is-active' : ''}" href="${basePath}tools/gst-invoice-generator-india/index.html">GST Invoice</a>
-        <a class="nav-link ${activeNav === 'roadmap' ? 'is-active' : ''}" href="${basePath}roadmap/index.html">Automation Plan</a>
+        <a class="nav-link ${activeNav === 'roadmap' ? 'is-active' : ''}" href="${basePath}roadmap/index.html">How It Works</a>
       </nav>
       <div class="header-meta">
         <span class="privacy-note">100% Browser-Side • Zero Upload</span>
@@ -710,7 +710,7 @@ function renderLayout({
       <div><strong>${esc(site.brand)}</strong> — Private document, exam-size &amp; freelance utilities processed locally in your browser.</div>
       <div class="footer-links">
         <a href="${basePath}index.html">Workspace</a>
-        <a href="${basePath}roadmap/index.html">Automation Plan</a>
+        <a href="${basePath}roadmap/index.html">How It Works</a>
         <a href="${basePath}about/index.html">About</a>
         <a href="${basePath}privacy/index.html">Privacy Policy</a>
         <a href="${basePath}contact/index.html">Contact</a>
@@ -781,15 +781,15 @@ function buildHomePage() {
       <div class="trust-strip">
         <span class="trust-item"><span class="trust-dot"></span>Zero server upload or storage</span>
         <span class="trust-item"><span class="trust-dot"></span>No daily credit caps or signups</span>
-        <span class="trust-item"><span class="trust-dot"></span>${presets.length} automated SEO tool pages generated</span>
+        <span class="trust-item"><span class="trust-dot"></span>${presets.length} free browser tools ready to use</span>
       </div>
     </section>
 
     ${renderWorkspaceHtml()}
 
     <section class="section-block" aria-labelledby="directory-heading">
-      <h2 id="directory-heading" class="section-heading">Programmatic Niche Tool Directory (${presets.length} Ready Pages)</h2>
-      <p class="section-lead">Each page below is automatically generated from <code>data/presets.json</code> with dedicated SEO metadata, schema markup, and pre-loaded tool settings.</p>
+      <h2 id="directory-heading" class="section-heading">All Free Tools Directory (${presets.length} Tools)</h2>
+      <p class="section-lead">Pick any tool below with pre-configured settings for exam forms, PDFs, signatures, and GST invoices — everything runs privately in your browser.</p>
       <div class="directory-grid">
         ${renderPresetCards('./', presets)}
       </div>
