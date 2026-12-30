@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "slug": "shopify-product-image-webp",
-      "category": "Image & Exact-KB",
-      "tool": "image-kb",
-      "badge": "E-Commerce",
-      "title": "Shopify & Etsy Product Image WebP Optimizer",
-      "seoTitle": "Optimize Shopify & Etsy Product Photos to Square WebP Under 120 KB",
-      "metaDescription": "Resize e-commerce product shots to crisp 1024×1024 square WebP under 120 KB for faster store speed and higher conversions.",
-      "subtitle": "Standardizes product listings to crisp 1024×1024 px WebP under 120 KB — zero external upload.",
-      "defaults": {
-        "presetId": "shopify-webp",
-        "maxKb": 120,
-        "minKb": 15,
-        "width": 1024,
-        "height": 1024,
-        "format": "image/webp",
-        "enhanceSig": false,
-        "addStamp": false
-      },
-      "specs": [
-        {
-          "label": "Dimensions",
-          "value": "1024 × 1024 px (1:1 Square)"
-        },
-        {
-          "label": "Format",
-          "value": "Modern WebP"
-        },
-        {
-          "label": "Target Weight",
-          "value": "Under 120 KB"
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Does Shopify accept WebP uploads?",
-          "a": "Yes, Shopify, WooCommerce, and Etsy support WebP and deliver noticeably faster mobile page loads."
-        }
-      ]
-    },
-    {
       "slug": "neet-ug-signature-resizer",
       "category": "Exam & ID Presets",
       "tool": "image-kb",
