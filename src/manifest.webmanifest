@@ -1,0 +1,17 @@
+{
+  "name": "LocalVault Tools — Private Offline Utilities",
+  "short_name": "LocalVault",
+  "description": "Zero-upload browser tools for exact-KB exam photos, signatures, PDF merge/split, and GST invoices with UPI QR.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f7f4",
+  "theme_color": "#0D5C46",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

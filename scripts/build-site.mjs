@@ -676,6 +676,8 @@ function renderLayout({
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#0D5C46">
+  <link rel="manifest" href="${basePath}manifest.webmanifest">
   <link rel="stylesheet" href="${basePath}assets/main.css">
   ${schemaJsonLd ? `<script type="application/ld+json">${schemaJsonLd}</script>` : ''}
 </head>
@@ -1044,6 +1046,8 @@ function buildSite() {
 
   // Copy CSS, JS & Vendored Offline Libraries
   copyFile(path.join(ROOT, 'src/styles/main.css'), path.join(DIST, 'assets/main.css'));
+  copyFile(path.join(ROOT, 'src/icon.svg'), path.join(DIST, 'assets/icon.svg'));
+  copyFile(path.join(ROOT, 'src/manifest.webmanifest'), path.join(DIST, 'manifest.webmanifest'));
   for (const jsFile of ['core.js', 'image-tool.js', 'pdf-tools.js', 'pdf-extractor.js', 'doc-generator.js', 'feedback-widget.js']) {
     copyFile(path.join(ROOT, 'src/js', jsFile), path.join(DIST, 'assets/js', jsFile));
   }
