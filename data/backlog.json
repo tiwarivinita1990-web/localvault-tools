@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "slug": "neet-ug-signature-resizer",
-      "category": "Exam & ID Presets",
-      "tool": "image-kb",
-      "badge": "NTA Spec",
-      "title": "NEET UG & NTA Signature Resizer (10–30 KB)",
-      "seoTitle": "NEET UG Signature Resizer Online (10–30 KB JPG) — Browser Only",
-      "metaDescription": "Compress scanned signatures to 10–30 KB JPEG with white-paper contrast cleanup for NTA NEET UG and JEE applications.",
-      "subtitle": "Targets 10–30 KB JPEG with white-paper background enhancement for clean NTA portal uploads.",
-      "defaults": {
-        "presetId": "neet-sig",
-        "maxKb": 28,
-        "minKb": 10,
-        "width": 350,
-        "height": 140,
-        "format": "image/jpeg",
-        "enhanceSig": true,
-        "addStamp": false
-      },
-      "specs": [
-        {
-          "label": "File Size",
-          "value": "10 KB – 28 KB"
-        },
-        {
-          "label": "Format",
-          "value": "JPEG / JPG"
-        },
-        {
-          "label": "Enhancement",
-          "value": "White Paper Contrast Boost Enabled"
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Can I also use this for NTA JEE Main signature?",
-          "a": "Yes, adjust Max Target Size if your notice specifies 30 KB or 50 KB."
-        }
-      ]
-    },
-    {
       "slug": "neet-ug-postcard-photo-resizer",
       "category": "Exam & ID Presets",
       "tool": "image-kb",
