@@ -852,6 +852,47 @@
         }
       ],
       "publishedAt": "2026-12-31"
+    },
+    {
+      "slug": "neet-ug-postcard-photo-resizer",
+      "category": "Exam & ID Presets",
+      "tool": "image-kb",
+      "badge": "NTA Spec",
+      "title": "NEET Postcard Size Photo Resizer (4×6 in)",
+      "seoTitle": "NEET UG Postcard Photo Resizer (4×6 Inch, 10–200 KB JPG)",
+      "metaDescription": "Resize 4×6 inch postcard photos (600×900 px) within 10–200 KB JPEG privately on your device.",
+      "subtitle": "Exact 2:3 postcard aspect ratio (600×900 px) compressed cleanly under 200 KB.",
+      "defaults": {
+        "presetId": "neet-postcard",
+        "maxKb": 180,
+        "minKb": 20,
+        "width": 600,
+        "height": 900,
+        "format": "image/jpeg",
+        "enhanceSig": false,
+        "addStamp": false
+      },
+      "specs": [
+        {
+          "label": "Aspect Ratio",
+          "value": "4 × 6 inch (600 × 900 px)"
+        },
+        {
+          "label": "File Size",
+          "value": "20 KB – 180 KB"
+        },
+        {
+          "label": "Format",
+          "value": "JPEG"
+        }
+      ],
+      "faqs": [
+        {
+          "q": "Can I add Name and Date on the postcard photo?",
+          "a": "Yes, tick 'Add Name & Date of Photo (DOP) strip' below the uploader."
+        }
+      ],
+      "publishedAt": "2027-01-01"
     }
   ]
 }
