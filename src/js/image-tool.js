@@ -330,6 +330,66 @@
     LV.bindDropzone(dropzone, fileInput, handleFiles);
     processBtn.addEventListener('click', runCompression);
 
+    // Add a one-click offline sample demo image button for first-time visitors
+    if (!document.getElementById('img-sample-demo-btn') && dropzone.parentNode) {
+      const demoWrap = document.createElement('div');
+      demoWrap.style.cssText = 'margin-top:8px;display:flex;align-items:center;justify-content:center;gap:8px;';
+      const demoBtn = document.createElement('button');
+      demoBtn.type = 'button';
+      demoBtn.id = 'img-sample-demo-btn';
+      demoBtn.className = 'btn btn-secondary btn-sm';
+      demoBtn.textContent = 'Try Sample Photo (Demo)';
+      demoBtn.style.cssText = 'font-size:0.82rem;padding:6px 12px;cursor:pointer;';
+      demoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const c = document.createElement('canvas');
+        c.width = 900;
+        c.height = 1100;
+        const ctx = c.getContext('2d');
+        const bg = ctx.createLinearGradient(0, 0, 0, c.height);
+        bg.addColorStop(0, '#eef4ff');
+        bg.addColorStop(1, '#dce7f7');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, c.width, c.height);
+        // Subtle texture noise so JPEG compression produces realistic KB deltas
+        for (let y = 0; y < c.height; y += 6) {
+          ctx.fillStyle = y % 12 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(15,23,42,0.03)';
+          ctx.fillRect(0, y, c.width, 2);
+        }
+        // Simple clean portrait silhouette
+        ctx.fillStyle = '#334155';
+        ctx.beginPath();
+        ctx.arc(450, 390, 145, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(450, 820, 260, 250, 0, Math.PI, 0, false);
+        ctx.lineTo(710, 1020);
+        ctx.lineTo(190, 1020);
+        ctx.closePath();
+        ctx.fill();
+        // Shirt collar accent
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.moveTo(395, 585);
+        ctx.lineTo(450, 690);
+        ctx.lineTo(505, 585);
+        ctx.closePath();
+        ctx.fill();
+        // Watermark label
+        ctx.fillStyle = 'rgba(15,23,42,0.65)';
+        ctx.font = 'bold 28px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('SAMPLE PHOTO (DEMO)', 450, 1068);
+        c.toBlob((blob) => {
+          if (!blob) return;
+          const file = new File([blob], 'sample-passport-demo.jpg', { type: 'image/jpeg' });
+          handleFiles([file]);
+        }, 'image/jpeg', 0.94);
+      });
+      demoWrap.appendChild(demoBtn);
+      dropzone.parentNode.insertBefore(demoWrap, dropzone.nextSibling);
+    }
+
     [widthInput, heightInput, maxKbInput, minKbInput, formatSelect, enhanceSigCheck, stampNameInput, stampDateInput].forEach((el) => {
       if (!el) return;
       el.addEventListener('change', () => {
