@@ -1,46 +1,6 @@
 {
   "queue": [
     {
-      "slug": "youtube-thumbnail-compressor-under-2mb",
-      "category": "Image & Exact-KB",
-      "tool": "image-kb",
-      "badge": "Creators",
-      "title": "YouTube Thumbnail Resizer (1280×720, <2 MB)",
-      "seoTitle": "YouTube Thumbnail Compressor Under 2 MB (1280×720 px JPG/WebP)",
-      "metaDescription": "Resize oversized PNG thumbnails to exact 1280×720 HD resolution strictly below YouTube's 2 MB upload cap locally.",
-      "subtitle": "Fixes YouTube's 'File is bigger than 2 MB' error by exporting crisp 1280×720 thumbnails in seconds.",
-      "defaults": {
-        "presetId": "yt-thumb",
-        "maxKb": 1850,
-        "minKb": 100,
-        "width": 1280,
-        "height": 720,
-        "format": "image/jpeg",
-        "enhanceSig": false,
-        "addStamp": false
-      },
-      "specs": [
-        {
-          "label": "Resolution",
-          "value": "1280 × 720 px (16:9 HD)"
-        },
-        {
-          "label": "Upload Cap",
-          "value": "Under 2 MB (1,850 KB target)"
-        },
-        {
-          "label": "Privacy",
-          "value": "Processed Locally"
-        }
-      ],
-      "faqs": [
-        {
-          "q": "Why do Canva/Photoshop PNG thumbnails exceed 2 MB?",
-          "a": "Uncompressed 1080p/4K PNGs often cross 3–5 MB. Exporting 1280×720 high-quality JPEG keeps text crisp well under 2 MB."
-        }
-      ]
-    },
-    {
       "slug": "igst-interstate-invoice-generator",
       "category": "Business & Tax Docs",
       "tool": "doc-gen",
